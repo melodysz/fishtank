@@ -89,8 +89,53 @@
   const canvas = host.querySelector('.ah-waves');
   const ctx = canvas.getContext('2d', { alpha: false });
   const SCALE = 0.25;                                  // drawn at ¼ size, stretched to fill
-  const canvasBlur = 'filter' in ctx;                  // (older Safari: blur the canvas element instead)
-  if (!canvasBlur) canvas.style.filter = 'blur(12px)';
+  // Can the canvas blur each layer itself? Tested by actually drawing, not just asking:
+  // Safari lists ctx.filter but ships it switched off, so a blur there silently does nothing.
+  const canvasBlur = (() => {
+    try {
+      const t = document.createElement('canvas'); t.width = t.height = 24;
+      const c = t.getContext('2d'); if (!('filter' in c)) return false;
+      c.filter = 'blur(3px)'; c.fillStyle = '#fff'; c.fillRect(8, 8, 8, 8);
+      return c.getImageData(4, 12, 1, 1).data[3] > 0;   // (a soft edge reached outside the square)
+    } catch (e) { return false; }
+  })();
+  // Otherwise (Safari): the canvas blurs the finished picture itself, every frame (softBlur,
+  // below), at about the layers' own strength (they're 32–64px). (A CSS blur on the canvas
+  // worked in the hero but Safari dropped it in the "Revamping Agent" intro, so no CSS blur.)
+  // A blur fades to black at the canvas's left/right edges (nothing past them to blur with), so
+  // here the canvas runs PAD_X px past each side, its edge colours are smeared out into that
+  // strip every frame, and the strip is clipped off again: the colours reach the hero's edges.
+  const FALLBACK_BLUR = 48;   // px on screen (how soft; the hero's look was approved at 48)
+  const PAD_X = canvasBlur ? 0 : 160;   // (≈ 3× the blur: far enough that the fade is never seen)
+  if (!canvasBlur) Object.assign(canvas.style, {
+    left: `-${PAD_X}px`, width: `calc(100% + ${2 * PAD_X}px)`, clipPath: `inset(0 ${PAD_X}px)`,
+  });
+  // softBlur: averages TAPS slightly shifted copies across, then down, PASSES times over
+  // (box blurs stacked up ≈ a smooth gaussian blur). Plain drawImage calls, so it works in any browser.
+  const TAPS = 10, PASSES = 2;
+  const blurBuf = canvasBlur ? null : document.createElement('canvas');
+  const bctx = blurBuf && blurBuf.getContext('2d');
+  function softBlur() {
+    const w = canvas.width, h = canvas.height;
+    if (blurBuf.width !== w || blurBuf.height !== h) { blurBuf.width = w; blurBuf.height = h; }
+    const span = FALLBACK_BLUR * SCALE * Math.sqrt(12 / PASSES);   // box width that adds up to that blur
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    bctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let pass = 0; pass < PASSES; pass++) {
+      for (const [ax, ay] of [[1, 0], [0, 1]]) {
+        for (let k = 0; k < TAPS; k++) {
+          const off = (k / (TAPS - 1) - 0.5) * span;
+          // a running average: copy k is mixed in at 1/(k+1), so all TAPS copies count equally
+          bctx.globalCompositeOperation = k ? 'source-over' : 'copy';
+          bctx.globalAlpha = 1 / (k + 1);
+          bctx.drawImage(canvas, off * ax, off * ay);
+        }
+        ctx.globalCompositeOperation = 'copy';
+        ctx.drawImage(blurBuf, 0, 0);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
   // The canvas runs BELOW_PX past the hero's bottom edge (hidden: the hero clips it), so the
   // blurred waves have real shape below the edge to blur into, instead of fading out at the
   // canvas edge (which left a visible seam where the hero meets the white page).
@@ -99,7 +144,7 @@
   function resize() {
     const r = host.getBoundingClientRect();
     W = r.width; H = r.height;
-    canvas.width = Math.max(1, Math.ceil(W * SCALE));
+    canvas.width = Math.max(1, Math.ceil((W + 2 * PAD_X) * SCALE));
     canvas.height = Math.max(1, Math.ceil((H + BELOW_PX) * SCALE));
   }
 
@@ -114,7 +159,7 @@
     ctx.filter = 'none';
     ctx.fillStyle = '#090A0A';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    ctx.setTransform(SCALE, 0, 0, SCALE, PAD_X * SCALE, 0);
     const shape = waveShape(ms);
     const vh = H / 100;
     // a rolling swell on top of the usual shapes (the Agent intro's entrance): crests
@@ -173,6 +218,15 @@
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+    if (PAD_X) {
+      // (Safari) stretch the first and last columns of the hero out across the side strips
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      const p = Math.round(PAD_X * SCALE), inner = Math.ceil(W * SCALE), right = p + inner, h = canvas.height;
+      ctx.drawImage(canvas, p, 0, 1, h, 0, 0, p, h);
+      ctx.drawImage(canvas, right - 1, 0, 1, h, right, 0, canvas.width - right, h);
+    }
+    if (!canvasBlur) softBlur();
   }
 
   // ---------- run loop: 60fps while the intro rises, 30fps after; stops when not visible ----------
