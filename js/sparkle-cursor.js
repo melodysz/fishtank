@@ -1,5 +1,5 @@
-// SPARKLE CURSOR — shared by every page. The resting cursor dot as a four-point sparkle
-// (html.cursor-sparkle). It still turns into the link / tab bubbles, the big circle and the
+// SPARKLE CURSOR — shared by every page. (Was: the resting cursor dot as a four-point sparkle,
+// html.cursor-sparkle. Now a plain circle, see the style below.) It still turns into the link / tab bubbles, the big circle and the
 // eye as usual; only the plain dot changes shape. 16px (an 8px sparkle is too small to
 // read). It spins as you move, faster the faster you go. (Hidden for now:
 // only the hover shapes show, see the rule below.)
@@ -8,19 +8,10 @@
   const SPARKLE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 6.4 17.6 11.4 24 12C17.6 12.6 12.6 17.6 12 24C11.4 17.6 6.4 12.6 0 12C6.4 11.4 11.4 6.4 12 0Z'/%3E%3C/svg%3E\")";
   const style = document.createElement('style');
   style.textContent = `
-    /* the dot's own fill is clipped away (padding leaves no content box to paint) and the
-       sparkle is drawn by ::before in the same colour, so it can spin on its own (--spin)
-       while the page's script keeps moving the dot itself */
-    html.cursor-sparkle .cursor-dot:not(.is-blob):not(.is-big):not(.is-zoom):not(.has-label) {
-      box-sizing: border-box; width: 16px; height: 16px; padding: 8px; border-radius: 50%;   /* (round, not 0: the dot's fill is hidden anyway, and square corners flashed as it grew into a hover shape) */
-      background-clip: content-box;
-    }
-    html.cursor-sparkle .cursor-dot:not(.is-blob):not(.is-big):not(.is-zoom):not(.has-label)::before {
-      content: ''; position: absolute; inset: 0;
-      background-color: inherit;
-      -webkit-mask: ${SPARKLE} center / contain no-repeat; mask: ${SPARKLE} center / contain no-repeat;
-      rotate: var(--spin, 0deg);
-    }
+    /* (2026-12-02: the resting shape is a plain circle again, not the sparkle: un-hovering a
+       nav item flashed the sparkle while the bubble shrank away. The sparkle rules, for if it
+       comes back: the dot 16px with padding 8px + background-clip content-box, and a ::before
+       masked with SPARKLE above, rotate: var(--spin).) */
     /* FOR NOW (2026-11-18): no resting cursor at all. The companion only shows when it's doing
        a job: turning into a link / button / tab bubble (.is-blob), the eye (.is-zoom) or a label
        (.has-label). The plain sparkle, and the plain "grows bigger" over cards and screenshots

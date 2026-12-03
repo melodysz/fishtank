@@ -117,7 +117,7 @@ function psInitPills(stage) {
   // pop in. Then it scrolls on. Scrolling back up plays it backwards.
   const CARD = 0.72, CARD_MAX = 900;   // V2's starting width: same as V1 (.cf-versions --v-card)
   const UNDER_V1 = 24;       // gap from V1 to V2 (px)
-  const HOLD = 1.0;          // how long it stays on screen while growing (in screen heights of scrolling)
+  const HOLD = 0.7;          // how long it stays on screen while growing (in screen heights of scrolling; was 1.0, then 0.8: she wanted it to fill up sooner)
   // V2's caption isn't tied to the scroll: once the growing passes CAPTION_AT it PLAYS (its own
   // timing, however fast you scroll), and scrolling back above that plays it in reverse.
   // Its lines slide up as they fade, one after another: title, then the "By…" line, then each

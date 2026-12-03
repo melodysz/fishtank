@@ -108,7 +108,8 @@ html.nav-tabs .cf-tabbar {
      but rides up so its middle stays in the middle of the thin strip) */
   transform: translateY(calc((var(--bar-h, var(--frame-top)) - var(--frame-top)) / 2));
   display: flex; align-items: center; gap: 6px;
-  height: var(--frame-top); padding: 0 14px;
+  box-sizing: border-box;
+  height: var(--frame-top); padding: 0 14px;   /* (items centred in the bar, same room above and below; an 8px-lower try read as uneven) */
   background: transparent;   /* (the frame behind it, .cf-frame, is the glass) */
   font: 500 14px/1 'PP Neue Montreal', sans-serif;   /* (medium, was book: bolder nav text; 14px) */
   color: #1d1d1f;
@@ -131,14 +132,26 @@ html.nav-tabs .cf-tabbar {
   display: flex; align-items: center; gap: 8px;   /* (was 2px, then 10) */
   height: 100%; overflow-x: auto; scrollbar-width: none;
 }
+/* wide screens: nothing to scroll, so don't clip, or the selected tab's feet (and its 1px past
+   the bar) get cut off. Phones keep the sideways scroll (the feet clip there) */
+@media (min-width: 701px) { .tb-tabs { overflow: visible; } }
 .tb-tabs::-webkit-scrollbar { display: none; }
-.tb-indicator {   /* the white "selected tab" card, sliding to whichever tab is current */
-  position: absolute; left: 0; top: 50%;
-  height: 26px; margin-top: -13px;
-  border-radius: 8px;
+/* the white "selected tab", sliding to whichever tab is current. Like a browser tab it runs
+   from the top of the tab down into the page below (2026-12-02): square at the bottom, 1px past
+   the bar so it also covers the frame's faint inner stroke, with a small inward-curving foot on
+   each side where it meets the page (::before / ::after, the white outside an 8px circle) */
+.tb-indicator {
+  position: absolute; left: 0; top: calc(50% - 13px); bottom: -1px;
+  border-radius: 8px 8px 0 0;
   background: #fff;   /* (flat: no shadow) */
   transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
 }
+.tb-indicator::before, .tb-indicator::after {
+  content: ''; position: absolute; bottom: 0;
+  width: 8px; height: 8px;
+}
+.tb-indicator::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 7.5px, #fff 8px); }
+.tb-indicator::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 7.5px, #fff 8px); }
 .tb-tab {
   position: relative;   /* (above the indicator) */
   flex: none; display: flex; align-items: center; gap: 6px;
@@ -151,14 +164,15 @@ html.nav-tabs .cf-tabbar {
 .tb-tab.is-active { color: #1d1d1f; }
 /* the cursor bubble on a tab: solid, not see-through + blended (that went a muddy dark
    purple over the grey glass), and tucked just under the tab text (z 9001: above the frame
-   glass, below the tab bar) so the text stays readable. On the current tab the white card
-   steps aside while it's hovered, or it would hide the bubble */
+   glass, below the tab bar) so the text stays readable. (Not on the current tab: below) */
 html.nav-tabs:has(.cf-tabbar:hover) #cursor.is-blob.on-pill:not(.has-label) {
   opacity: 1; mix-blend-mode: normal; z-index: 9001;
   /* (paler than the page's highlight colour: about half of it, mixed with white) */
   background-color: color-mix(in srgb, var(--companion-color, #0a9eff) 50%, #fff);
 }
-.cf-tabbar:has(.tb-tab.is-active:hover) .tb-indicator { opacity: 0; }
+/* hovering the current tab: no bubble at all, the white tab just stays (2026-12-02; it used to
+   step aside for the bubble) */
+html.nav-tabs:has(.tb-tab.is-active:hover) #cursor { opacity: 0 !important; }
 .tb-num { font: 400 14px/1 'HafferXH', monospace; letter-spacing: .04em; color: #77777e; transition: color .2s; }   /* (grey when not selected, was black; the accent when selected) */
 .tb-tab:not(.is-active):hover .tb-num { color: #1d1d1f; }   /* (hovered: back to black, with its name) */
 .tb-tab.is-active .tb-num { color: var(--cf-accent, #7354F2); }   /* (each case study's own accent) */

@@ -10,10 +10,10 @@
   const cards = document.querySelector('.pb-cards');
   if (!cards) return;
 
-  // FIT: the fanned stage is 1076px wide; on narrower screens shrink it to fit (--pb-s, used in
+  // FIT: the grey panel is 1100px wide (cards inside it); on narrower screens shrink it to fit (--pb-s, used in
   // style.css). Phones stack the cards instead, at full size.
   const fan = cards.parentElement;
-  const fit = () => fan.style.setProperty('--pb-s', window.innerWidth <= 760 ? 1 : Math.min(1, fan.clientWidth / 1076).toFixed(4));
+  const fit = () => fan.style.setProperty('--pb-s', window.innerWidth <= 760 ? 1 : Math.min(1, fan.clientWidth / 1100).toFixed(4));
   fit();
   new ResizeObserver(fit).observe(fan);
 
@@ -75,7 +75,6 @@
     loopRest: 900,    // pause after each round before starting over
     dealIn: 650,      // intro: the hand fanning open (ms)
     dealStagger: 40,  //        (phones) 03 starts this much after 01
-    fanPivot: 450,    //        how far below the pile's centre the cards turn about (px; smaller = more curve)
     fanOver: 0.04,    //        bounce: how far past their tilt / spot they go before settling (4%; 12% overshot too much)
     liftHand: 36,     //        how much lower the pile starts, so the hand rises as it opens (px)
     handScale: 0.95,  //        and how much smaller
@@ -178,32 +177,31 @@
     const pile = (c) => c.style.translate.split(' ').map(parseFloat);   // (offset from its spot to the pile)
     let runs;
     if (window.innerWidth > 760) {
-      // FAN: the hand rises a little as it opens. 01 and 03 turn outward round a shared pivot
-      // below the pile (only ever outward, with a small bounce past their tilt at the end) while
-      // 02, carrying the pile, lifts from slightly lower and smaller into place.
-      const h = T.fanPivot, D = T.dealIn;
-      const k = Array.from({ length: 21 }, (_, i) => i / 20);   // sample times (enough that the path stays smooth)
+      // FAN: each card turns about its own BOTTOM edge (the bottom is the axis, like a hand of
+      // cards), while that bottom glides in a straight line from the pile to its spot. One
+      // motion, one easing for both (quick out, a small bounce past its tilt, settle), so
+      // nothing dips or swoops. The hand also starts a little lower and smaller.
+      // (Tried and rejected 2026-11-18: tops swinging out wide first then the bottoms spreading
+      // ("disjointed"); a mid-flight outward lean on the old pivot fan ("dips / swoops").)
+      const D = T.dealIn;
+      const k = Array.from({ length: 21 }, (_, i) => i / 20);   // sample times (enough that the curve stays smooth)
       // progress at each sample: a quick ease-out to a small overshoot, then settle
       const prog = (t) => t < 0.72 ? (1 + T.fanOver) * (1 - Math.pow(1 - t / 0.72, 3)) : 1 + T.fanOver * (1 - (t - 0.72) / 0.28) * Math.cos((t - 0.72) / 0.28 * Math.PI / 2);
-      const rise = (t) => (1 - prog(t));   // 1 = lowest (start), 0 = in place
-      const fanned = (c) => {
-        const [px, py] = pile(c), end = parseFloat(tilt(c)), rad = (deg) => deg * Math.PI / 180;
-        const fanAt = (a) => [h * Math.sin(rad(a)), h * (1 - Math.cos(rad(a)))];   // where turning by a about the pivot puts it
-        const [fx, fy] = fanAt(end);
+      const rad = (deg) => deg * Math.PI / 180;
+      const pileX = c2.offsetLeft + c2.offsetWidth / 2, pileBottom = c2.offsetTop + c2.offsetHeight + T.liftHand;
+      const fan = (c) => {
+        const h = c.offsetHeight / 2, cx = c.offsetLeft + c.offsetWidth / 2, cy = c.offsetTop + h;
+        const end = parseFloat(tilt(c));
+        const bx1 = cx - h * Math.sin(rad(end)), by1 = cy + h * Math.cos(rad(end));   // its bottom edge's middle, in place
         return k.map((t) => {
-          const p = prog(t), a = end * p, [ax, ay] = fanAt(a);
-          // pile → spot: the turn about the pivot, plus a straight share that makes it land exactly
-          const x = px + ax + p * (-px - fx), y = py + ay + p * (-py - fy) + T.liftHand * rise(t);
-          return { offset: t, translate: `${x}px ${y}px`, rotate: `${a}deg`, scale: String(1 - (1 - T.handScale) * rise(t)) };
+          const p = prog(t), a = end * p;
+          const bx = pileX + (bx1 - pileX) * p, by = pileBottom + (by1 - pileBottom) * p;   // the bottom, on a straight line
+          // turning by a about that bottom point puts the card's centre here:
+          const x = bx + h * Math.sin(rad(a)) - cx, y = by - h * Math.cos(rad(a)) - cy;
+          return { offset: t, translate: `${x}px ${y}px`, rotate: `${a}deg`, scale: String(1 - (1 - T.handScale) * (1 - p)), transformOrigin: '50% 50%' };
         });
       };
-      const end2 = parseFloat(tilt(c2));   // (02 turns into its own small tilt as the hand opens)
-      const middle = k.map((t) => ({ offset: t, translate: `0px ${T.liftHand * rise(t)}px`, rotate: `${end2 * prog(t)}deg`, scale: String(1 - (1 - T.handScale) * rise(t)) }));
-      runs = [
-        c1.animate(fanned(c1), { duration: D, fill: 'backwards' }),
-        c2.animate(middle, { duration: D, fill: 'backwards' }),
-        c3.animate(fanned(c3), { duration: D, fill: 'backwards' }),
-      ];
+      runs = [c1, c2, c3].map((c) => c.animate(fan(c), { duration: D, fill: 'backwards' }));
     } else {
       // phones (cards stacked upright): 01 and 03 slide up/down out of the pile
       runs = [c1, c3].map((c, i) => c.animate([

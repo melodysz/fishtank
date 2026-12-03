@@ -3,6 +3,7 @@
 // The title is normally sized to the summary + tags beside it (main.js fitTitle); on wide
 // screens that block is short, so this sets a floor. Above the floor, the block drops down to
 // line up with the bottom of the title. Shows the title's actual size; Shift+H hides it.
+// (Bottom-centre: it used to sit bottom-left, right on top of the nav classic / tabs switch.)
 (() => {
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   const title = document.querySelector('.cf-summary .cf-title');
@@ -12,7 +13,7 @@
   const DEFAULT = parseFloat(getComputedStyle(root).getPropertyValue('--cf-title-min')) || 0;
   const box = document.createElement('div');
   box.setAttribute('data-dev-ui', '');
-  box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(20,20,20,.85);color:#fff;font:12px/1.2 system-ui,sans-serif;backdrop-filter:blur(8px)';
+  box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99999;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(20,20,20,.85);color:#fff;font:12px/1.2 system-ui,sans-serif;backdrop-filter:blur(8px)';
   box.innerHTML = '<span>title size</span><input type="range" class="sz" min="72" max="240" step="1" style="width:150px"><span>gap</span><input type="range" class="gp" min="24" max="140" step="2" style="width:110px"><span class="v" style="min-width:190px;font-variant-numeric:tabular-nums"></span><button type="button" style="all:unset;cursor:pointer;opacity:.6">reset</button>';
   const input = box.querySelector('.sz'), gap = box.querySelector('.gp'), out = box.querySelector('.v');
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}

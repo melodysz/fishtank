@@ -38,11 +38,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="font" type="font/woff2" href="fonts/GeneralSans-Variable.woff2" crossorigin>
 
 
-  <link rel="stylesheet" href="style.css?v=navy-bg-318">
-  <link rel="stylesheet" href="../css/nav-tabs.css?v=30">
+  <link rel="stylesheet" href="style.css?v=navy-bg-326">
+  <link rel="stylesheet" href="../css/nav-tabs.css?v=37">
   <link rel="stylesheet" href="../css/case-fin.css?v=3">
   <link rel="stylesheet" href="../css/page-wipe.css?v=12">
   <script src="../js/splash.js?v=navy-bg-11"></script>
@@ -356,9 +357,9 @@
 <section class="cf-overview">
   <div class="cf-overview-text">
     <div class="cf-eyebrow cf-eyebrow--v2">[01] Overview</div>
-    <h2 class="cf-h2">Designing discoverability</h2>
-    <p>As Creatify’s sole product design intern, I <strong>redesigned how users discover and use Agent</strong>—across Skills, navigation, and its homepage.</p>
-    <p>I also stepped into design engineering, <strong>moving from Figma into production code</strong> to implement, open PRs, and ship live.</p>
+    <h2 class="cf-h2">Designing discoverability for Creatify’s Agent</h2>
+    <p>As Creatify’s <strong>sole product design intern,</strong> I redesigned <strong>how users discover and use Agent</strong>—across Skills, in-chat workflows, navigation, and its homepage.</p>
+    <p>I also stepped into <strong>design engineering,</strong> moving from Figma into production code <strong>to implement, open PRs, and ship live.</strong></p>
   </div>
 
   <div class="cf-glass-pills">
@@ -382,16 +383,76 @@
 </div><!-- /overview -->
 
 <!-- ===== The problem ===== -->
-<section id="problem" class="cf-section cf-section--gray">
+<section id="problem" class="cf-section">
   <!-- (the corner wheel moved to Research, just below; the floating strip stays hidden for now:
        html[data-pb-show="wheel"]) -->
-  <div class="cf-inner">
-    <div class="cf-head cf-head--v2 cf-reveal">
-      <div class="cf-eyebrow cf-eyebrow--v2">The problem</div>
-      <h2 class="cf-h2">Agent could do a lot.<br>Users just couldn’t see it.</h2>
-      <!-- the three problems as a fanned-out hand of cards, each with a small picture of it
-           (Figma "Pattern cards", 2667:26239, updated: title + line on each). Look: style.css "Problem cards" -->
-      <div class="pb-fan">
+  <!-- the problem, told in beats (Figma "Header", 2268:4382), in .cf-groups -->
+  <div class="cf-inner pb-intro">
+    <div class="cf-group">
+      <div class="cf-eyebrow cf-eyebrow--v2 cf-reveal">[02] the problem</div>
+      <h2 class="cf-h2 cf-reveal">Creatify’s Agent could do a lot…</h2>
+      <p class="cf-reveal">Creatify helps marketers, founders, and e-commerce sellers make video ads with AI. Many of them lack dedicated production teams and need to create a lot of ads, fast.</p>
+      <p class="cf-reveal">Agent is Creatify’s newly launched chat-based creative assistant, where users describe what they want and AI handles the creation. Skills are ready-made workflows within Agent that help users accomplish specific creative tasks without having to figure out how to prompt the AI themselves.</p>
+    </div>
+    <div class="cf-group">
+      <h2 class="cf-h2 cf-reveal">…and was meant to be Creatify’s new home.</h2>
+      <!-- the original Agent in action on a lilac panel (for now: the same clip as the Skills
+           "Before" video). Figma 2753:5218: 439 tall, the recording 693 wide -->
+      <div class="pb-og cf-reveal">
+        <video class="sk-video pb-og-video" src="images/skills-entry-before.mp4" poster="images/skills-entry-before-poster.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="The original Agent: opening the unlabeled + menu and picking a Skill"></video>
+      </div>
+      <p class="cf-reveal">Creatify planned to make Agent the new homepage, the first thing every user would land on. The hope was that users would start in Agent, explore what it could do, and grow into Creatify’s other tools from there.</p>
+    </div>
+    <div class="cf-group">
+      <h2 class="cf-h2 cf-reveal">But users were skipping right past it.</h2>
+      <!-- Agent getting crowded out: its icon and name slide in and snap together, then the Tools page's
+           main tools' icons (Creatify's own) pop up around it like stickers while Agent shrinks back, once, twice, until
+           they partly cover it. Spots = Figma's end frame (2787:7312), as offsets from the middle.
+           Logic: problem-crowd.js, look: style.css "Problem crowd" -->
+      <div class="pb-crowd cf-reveal" id="pbCrowd" role="img" aria-label="Agent's logo gets crowded out as icons for Creatify's other tools pop up around it.">
+        <div class="pb-crowd-stage">
+          <div class="pb-crowd-agent"><div class="pb-crowd-pair"><img class="pb-crowd-icon" src="icons/crowd/agent-icon.svg" width="54.85" height="54.85" alt=""><span class="pb-crowd-word">Agent</span></div></div>
+            <!-- more of the Tools page round the sides (not in Figma: fills the box out) -->
+            <span class="pb-bub" style="--x:-440px; --y:-40px; --s:80px; --r:-7deg;"><img src="icons/tools/ctv.svg" width="44.80" height="44.80" alt=""></span>
+            <span class="pb-bub" style="--x:-360px; --y:-58px; --s:76px; --r:9deg;"><img src="icons/tools/cta.svg" width="42.56" height="42.56" alt=""></span>
+            <span class="pb-bub" style="--x:-405px; --y:42px; --s:92px; --r:-5deg;"><img src="icons/tools/create-avatar.svg" width="51.52" height="51.52" alt=""></span>
+            <span class="pb-bub" style="--x:400px; --y:2px; --s:88px; --r:6deg;"><img src="icons/tools/aurora.svg" width="49.28" height="49.28" alt=""></span>
+            <span class="pb-bub" style="--x:292px; --y:-58px; --s:70px; --r:-8deg;"><img src="icons/tools/product-in-hand.svg" width="39.20" height="39.20" alt=""></span>
+            <span class="pb-bub" style="--x:305px; --y:52px; --s:104px; --r:5deg;"><img src="icons/tools/batch-mode.svg" width="58.24" height="58.24" alt=""></span>
+            <span class="pb-bub" style="--x:-113.39px; --y:20.6px; --s:67.21px; --r:-8deg; --o:0.8;"><img src="icons/tools/editor.svg" width="37.64" height="37.64" alt=""></span>
+            <span class="pb-bub" style="--x:-77.39px; --y:78.6px; --s:75.61px; --r:10deg;"><img src="icons/tools/clone-video.svg" width="42.34" height="42.34" alt=""></span>
+            <span class="pb-bub" style="--x:-250.5px; --y:96.49px; --s:121px; --r:-6deg;"><img src="icons/tools/url.svg" width="67.76" height="67.76" alt=""></span>
+            <span class="pb-bub" style="--x:82.0px; --y:-13.81px; --s:70px; --r:12deg;"><img src="icons/tools/asset-generator.svg" width="39.20" height="39.20" alt=""></span>
+            <span class="pb-bub" style="--x:94.01px; --y:63.2px; --s:84.01px; --r:-10deg;"><img src="icons/tools/ai-shorts.svg" width="47.05" height="47.05" alt=""></span>
+            <span class="pb-bub" style="--x:-43.39px; --y:38.6px; --s:84.01px; --r:7deg;"><img src="icons/tools/product-video.svg" width="47.05" height="47.05" alt=""></span>
+            <span class="pb-bub" style="--x:-226px; --y:-67.01px; --s:106px; --r:8deg;"><img src="icons/tools/avatar-video.svg" width="59.36" height="59.36" alt=""></span>
+            <span class="pb-bub" style="--x:173px; --y:-24.01px; --s:98px; --r:-9deg;"><img src="icons/tools/image-ads.svg" width="54.88" height="54.88" alt=""></span>
+        </div>
+      </div>
+    </div>
+    <div class="cf-group">
+      <p class="cf-reveal">While conducting 33 user interviews, I kept noticing a pattern: users skipped Agent in favor of Creatify’s older tools, which offered clearer descriptions, tutorials, and visual examples. Some hadn’t realized Agent existed at all.</p>
+    </div>
+    <div class="cf-group">
+      <img class="pb-chart pb-chart--flow cf-reveal" src="images/problem-flow-intended-vs-actual.png" width="2720" height="1160" loading="lazy" alt="Intended flow: land on Agent, explore Skills, grow into other tools. What users did: land on Agent, skip Agent, use familiar tools. Agent's capabilities go unexplored.">
+    </div>
+    <div class="cf-group">
+      <p class="cf-reveal">The data showed the same pattern. On the Tools page, Link-to-Video drew about 43% of clicks, while Ad Flow, part of Agent, drew about 1%. And even among users who did open Agent, only 1.3% of sessions used a Skill.</p>
+    </div>
+    <div class="cf-group">
+      <img class="pb-chart pb-chart--clicks cf-reveal" src="images/problem-tools-page-clicks.png" width="2720" height="840" loading="lazy" alt="Share of Tools page clicks: Link-to-Video 43%, Ad Flow (part of Agent) 1%. Familiar tool chosen about 40 times more often.">
+    </div>
+    <div class="cf-group">
+      <p class="cf-reveal">Part of this was timing: Agent was new, and users hadn’t built habits around it.</p>
+    </div>
+  </div>
+
+  <!-- "Agent’s own interface…" + the cards: wider than the text column (Figma: 1100, the text 982) -->
+  <h2 class="cf-h2 pb-three cf-reveal">Agent’s own interface was working against it.</h2>
+
+  <!-- the three problems as a fanned-out hand of cards on a grey panel, 1100 wide
+       (Figma "Pattern cards", 2667:26239). Look: style.css "Problem cards" -->
+  <div class="pb-fan cf-reveal">
       <div class="pb-cards">
         <div class="pb-card pb-card--1">
           <span class="pb-card-num">01</span>
@@ -425,9 +486,6 @@
           </div>
         </div>
       </div>
-      </div>
-      </div>
-    </div>
   </div>
 
   <!-- Agent's capabilities as icons floating across the card edge to edge, each bobbing in a
@@ -438,8 +496,8 @@
     <!-- Agent changed mid-internship: V1 (when I joined) → V2 (the "before" for my redesign).
          The big annotated screenshot below is V2. -->
     <div class="cf-versions cf-reveal">
-      <h3 class="cf-versions-title">Where Agent started</h3>
-      <p class="cf-versions-text">Before I redesigned it, Agent went through two versions. <strong>V1 had a strong visual identity</strong> but hid its best features. <strong>The V2 that replaced it was cleaner but more generic,</strong> and its features stayed just as hidden.</p>
+      <h3 class="cf-versions-title">A cleaner redesign hadn’t fixed it.</h3>
+      <p class="cf-versions-text">Before I joined, Agent had already gone through two versions. V2 cleaned up V1’s interface, but the features stayed just as hidden, and Agent lost the visual identity that set it apart.</p>
       <!-- V1, then V2 below it (the V2 card is the deep-dive screenshot further down: it stays
            on screen as you scroll and grows into it) -->
       <figure class="cf-version cf-version--v1">
@@ -1247,18 +1305,19 @@
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="../js/favicon.js?v=4"></script>
 <script src="../js/dev-ui.js?v=5"></script>
-<script src="../js/sparkle-cursor.js?v=3"></script>
+<script src="../js/sparkle-cursor.js?v=4"></script>
 <script src="../js/page-wipe.js?v=20"></script>
 <script src="../js/nav-tabs.js?v=30"></script>
 <script src="main.js?v=53"></script>
-<script src="summary-width.js?v=3"></script>
-<script src="problem-shot.js?v=25"></script>
+<script src="summary-width.js?v=4"></script>
+<script src="problem-shot.js?v=27"></script>
 <script src="problem-strip.js?v=6"></script>
 <script src="problem-wheel.js?v=17"></script>
-<script src="problem-cards.js?v=24"></script>
+<script src="problem-cards.js?v=29"></script>
+<script src="problem-crowd.js?v=7"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js"></script>
 <script src="agent-hero.js?v=30"></script>
-<script src="hero-dots.js?v=2"></script>
+<script src="hero-dots.js?v=3"></script>
 <script src="highlights.js?v=47"></script>
 <script src="lightbox.js?v=3"></script>
 <script src="highlights-text.js?v=2"></script>
@@ -1266,7 +1325,7 @@
 <script src="skills-intro.js?v=33"></script>
 <!-- (big-question.js, the statement blocks' grow-in + un-blur animation, is switched off:
      they just sit there. To bring it back: <script src="big-question.js?v=7"></script>) -->
-<script src="skills-section.js?v=3"></script>
+<script src="skills-section.js?v=4"></script>
 <script src="agent-intro.js?v=8"></script>
 <script src="look-feel.js?v=6"></script>
 <script src="grow-media.js?v=2"></script>

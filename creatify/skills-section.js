@@ -1,7 +1,7 @@
 // SKILLS SECTION: its screen recordings only play while they're on screen (they're
 // loaded lazily, so the page doesn't fetch ~7 MB of video up front).
 (() => {
-  const videos = [...document.querySelectorAll('#design video.sk-video, video.vd-proto')];
+  const videos = [...document.querySelectorAll('#design video.sk-video, video.vd-proto, video.pb-og-video')];
   if (!videos.length) return;
   if (!('IntersectionObserver' in window)) { videos.forEach((v) => { v.autoplay = true; v.preload = 'auto'; }); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {

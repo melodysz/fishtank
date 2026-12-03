@@ -221,6 +221,7 @@
   function frame() {
     raf = 0;
     if (document.hidden || !onScreen) return;
+    if (document.documentElement.classList.contains('embed-leaving')) return;   // (leaving the reel's overlay: frozen)
     const e = step();
     draw();
     const moving = moved; moved = false;
