@@ -361,7 +361,7 @@ gsap.set('.dangles-decor', { y: DANGLES_REST_Y, yPercent: -20, opacity: 1 }); //
 
 function playHeroIdentityIn() {
   const heroLines = [
-    ".id-top-left .id-accent", ".id-top-left .id-big", ".id-top-left .id-small",
+    ".id-top-left .id-accent", ".id-top-left .id-big",
     ".id-bottom-right .id-small", ".id-bottom-right .id-big", ".id-bottom-right .id-tagline", ".id-scroll-arrow"
   ];
   gsap.killTweensOf([".hero-identity-frame", ...heroLines]);
@@ -818,7 +818,7 @@ ScrollTrigger.create({
       const textP = p / 0.33;
       if (!heroLineElements) {
         heroLineElements = document.querySelectorAll(
-          ".id-top-left .id-accent, .id-top-left .id-big, .id-top-left .id-small, " +
+          ".id-top-left .id-accent, .id-top-left .id-big, " +
           ".id-bottom-right .id-small, .id-bottom-right .id-big, .id-bottom-right .id-tagline, .id-scroll-arrow"
         );
       }

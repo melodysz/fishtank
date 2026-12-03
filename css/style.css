@@ -3379,3 +3379,32 @@ html.panel-play #cursor.cursor-dot.is-zoom:not(.has-label) {
 @media (prefers-reduced-motion: reduce) {
   .work-info.is-shown.is-expanded.is-dismissing { transition: none; }
 }
+
+/* ---------- hero + footer words (2026-12-02) ----------
+   Green lines in Poppins, lowercase ("zhang is" now one line; the footer's "think outside the
+   tank..." too); the pink "who?" and tagline in PP Neue Montreal, 5px smaller than before,
+   no letter spacing. (Haffer Mono was tried for the pink, then dropped.) */
+.id-big, .id-small {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  font-size: clamp(34px, 4.2vw, 45px);   /* ("a" the same size as the rest now) */
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.id-accent, .id-tagline {
+  font-family: 'PP Neue Montreal', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(13px, calc(2vw - 5px), 17px);   /* (5px under the old clamp(18px, 2vw, 22px)) */
+  letter-spacing: 0;
+}
+.footer-tagline,
+.footer-tagline :is(.italic-text, .helvetica-text) {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+.footer-tagline { line-height: 0.92; }
