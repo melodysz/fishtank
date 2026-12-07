@@ -3300,10 +3300,8 @@ html.panel-play #cursor.cursor-dot.is-zoom:not(.has-label) {
 .wi-content .wi-label { margin-top: 18px !important; }
 .wi-content .wi-facts { margin-bottom: 6px; padding-bottom: 10px; }
 
-/* Settlyfe has no case study yet: a closed eye instead of the open one */
+/* (Settlyfe used a closed eye while it had no case study; it's live now, so every card gets the open eye) */
 .wi-eye-closed { display: none; flex-shrink: 0; }
-.work-info[data-project="1"] .wi-toggle[aria-expanded="false"] .wi-eye { display: none; }
-.work-info[data-project="1"] .wi-toggle[aria-expanded="false"] .wi-eye-closed { display: block; }
 
 /* Cursor label pill (e.g. "sneak peek" over the summary card): the dot grows into a
    solid blue pill with white text, to the right of the pointer (js/main.js setCursorLabel). */

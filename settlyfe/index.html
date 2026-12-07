@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Settlyfe] Case Study</title>
+  <!-- link previews (LinkedIn, Slack, iMessage…) and search results -->
+  <meta name="description" content="A product design case study by Melody Zhang.">
+  <link rel="canonical" href="https://melodyserenazhang.com/settlyfe/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="[fish✶tank]">
+  <meta property="og:title" content="Settlyfe Case Study · Melody Zhang">
+  <meta property="og:description" content="A product design case study by Melody Zhang.">
+  <meta property="og:url" content="https://melodyserenazhang.com/settlyfe/">
+  <meta property="og:image" content="https://melodyserenazhang.com/images/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Melody Zhang is a product designer crafting digital experiences: the homepage, with fish swimming around a glowing blue orb.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Always open at the top, even on reload. Must run before GSAP's ScrollTrigger
+       loads: it remembers this setting at load time and puts it back on every refresh. -->
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <!-- Nav mode: "tabs" (one ChatGPT-style tab bar, the default) or "classic" (pill nav +
+       side nav + progress bar). ?nav=tabs / ?nav=classic switches and remembers it;
+       so does the toggle in the bottom-left corner. Logic: ../js/nav-tabs.js, look: ../css/nav-tabs.css -->
+  <script>
+    (function () {
+      var m = new URLSearchParams(location.search).get('nav');
+      try { if (m === 'tabs' || m === 'classic') localStorage.setItem('cfNavMode', m); else m = localStorage.getItem('cfNavMode'); } catch (e) {}
+      if (m !== 'classic') document.documentElement.classList.add('nav-tabs');   // (tabs unless classic was picked)
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="../creatify/style.css?v=navy-bg-329">
+  <link rel="stylesheet" href="../css/nav-tabs.css?v=37">
+  <link rel="stylesheet" href="../css/case-fin.css?v=3">
+  <link rel="stylesheet" href="../css/page-wipe.css?v=12">
+  <script src="../js/splash.js?v=navy-bg-13"></script>
+  <!-- hold the first frame until the navy splash exists, so the page swap stays seamless -->
+  <link rel="expect" href="#page-entry-overlay" blocking="render">
+  <link rel="icon" type="image/x-icon" href="https://melodysz.github.io/baubles/favicon.ico">
+  <link rel="stylesheet" href="../css/companion-blend.css?v=5">
+  <!-- this page's own pieces, on top of Creatify's shared case-study styles -->
+  <link rel="stylesheet" href="style.css?v=3">
+  <!-- PostHog analytics (official snippet; skipped on localhost so local previews aren't counted) -->
+  <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      // Not counted: local previews, and any browser that has opened the site once with ?notrack
+    // on the end (that browser remembers it; ?track turns counting back on)
+    var phSkip = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    try {
+      if (/[?&]notrack(&|$)/.test(location.search)) localStorage.setItem('phNotrack', '1');
+      if (/[?&]track(&|$)/.test(location.search)) localStorage.removeItem('phNotrack');
+      if (localStorage.getItem('phNotrack')) phSkip = true;
+    } catch (e) {}
+    if (!phSkip) posthog.init('phc_xEXwJuSgTVLaQX9q4RqFJmNZpVHyh6Qj5k2GTzhrzUiA', {
+          api_host: 'https://us.i.posthog.com',
+          defaults: '2026-08-30',
+      })
+  </script>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<div id="page-entry-overlay" class="page-wipe"><div class="page-wipe-label"></div></div>
+<script>
+  // the splash for this page (design: js/splash.js); its text shows once its fonts are ready
+  fishtankSplash.render(document.getElementById('page-entry-overlay'), '[ settlyfe ]');
+  Promise.all([document.fonts.load("26px 'PP Neue Montreal'"), document.fonts.load("300 26px 'HafferXH'")])
+    .then(() => document.getElementById('page-entry-overlay')?.classList.add('label-ready'));
+</script>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursor"></div>
+
+<!-- Pill Nav -->
+<div class="nav-pill-wrap" id="navWrap">
+  <div class="nav-pill" id="navPill">
+    <div class="nav-asterisk" id="navAsterisk">
+      <img src="https://cdn.jsdelivr.net/gh/melodysz/baubles@main/asterisk.svg" alt="*" style="width:28px;height:28px;display:block;">
+    </div>
+    <div class="nav-content">
+      <a href="../" class="nav-wordmark interactable" style="cursor:pointer!important">
+        <span class="wm-melody">melody</span><span class="wm-zhang">zhang</span>
+      </a>
+      <div class="nav-links">
+        <div class="nav-work-wrap" id="navWorkWrap">
+          <a href="../#third-section" class="interactable nav-link-item" data-default="work" data-hover="work!">work</a>
+        </div>
+        <a href="../#who" class="interactable nav-link-item" data-default="who" data-hover="who?">who</a>
+        <a href="../#play" class="interactable nav-link-item" data-default="play" data-hover="play!">play</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Thought bubble — outside nav pill so backdrop-filter works -->
+<div class="bubble-dots-wrap" id="bubbleDotsWrap">
+  <div class="bubble-dot bubble-dot-sm"></div>
+  <div class="bubble-dot bubble-dot-md"></div>
+  <div class="bubble-dot bubble-dot-lg"></div>
+</div>
+<div class="work-bubble" id="workBubble" aria-hidden="true">
+  <!-- invisible strip over the gap between "work" and its dropdown: crossing it counts as
+       still being on the dropdown, so the nav doesn't collapse on the way (main.js) -->
+  <div class="bubble-bridge"></div>
+  <div class="bubble-menu">
+    <a href="../creatify/" class="bubble-item interactable">
+      <span class="bubble-num">01</span>creatify
+    </a>
+    <a href="./" class="bubble-item interactable is-current" aria-current="page">
+      <span class="bubble-num">02</span>settlyfe
+    </a>
+    <a href="../deep24/" class="bubble-item interactable">
+      <span class="bubble-num">03</span>deep24
+    </a>
+    <a href="../pent-up/" class="bubble-item interactable">
+      <span class="bubble-num">04</span>pent up
+    </a>
+    <a href="../knouri/" class="bubble-item interactable">
+      <span class="bubble-num">05</span>knouri
+    </a>
+  </div>
+</div>
+
+<!-- Fixed Sidebar Navigation -->
+<nav class="sidebar-nav">
+  <ul class="nav-sections">
+    <li class="nav-item active"><a href="#overview" class="nav-link"><span class="nav-num">01</span><span class="nav-name">overview</span></a></li>
+    <li class="nav-item"><a href="#problem" class="nav-link"><span class="nav-num">02</span><span class="nav-name">problem</span></a></li>
+    <li class="nav-item"><a href="#structure" class="nav-link"><span class="nav-num">03</span><span class="nav-name">structure</span></a></li>
+    <li class="nav-item"><a href="#agent" class="nav-link"><span class="nav-num">04</span><span class="nav-name">agent</span></a></li>
+    <li class="nav-item"><a href="#setty" class="nav-link"><span class="nav-num">05</span><span class="nav-name">setty</span></a></li>
+    <li class="nav-item"><a href="#reflection" class="nav-link"><span class="nav-num">06</span><span class="nav-name">reflection</span></a></li>
+  </ul>
+</nav>
+
+<!-- Tab-bar nav (html.nav-tabs, the default). The section tabs are built from the side nav
+     above and the works dropdown from the classic one (../js/nav-tabs.js), so they stay in sync. -->
+<header class="cf-tabbar" aria-label="Case study navigation">
+  <a class="tb-btn tb-home interactable" href="../" aria-label="Back to home">
+    <img src="https://cdn.jsdelivr.net/gh/melodysz/baubles@main/asterisk.svg" alt="" width="22" height="22">
+  </a>
+  <nav class="tb-tabs" aria-label="Sections"><span class="tb-indicator" aria-hidden="true"></span></nav>
+  <div class="tb-right">
+    <a class="tb-link tb-works interactable" href="../#third-section">works</a>
+    <a class="tb-link interactable" href="../#who">who</a>
+    <a class="tb-link interactable" href="../#play">play</a>
+  </div>
+</header>
+<!-- the tab bar's gray continues down the sides and along the bottom, thin, with rounded
+     inner corners: the page sits inside it like a window (tabs mode only) -->
+<div class="cf-frame" aria-hidden="true"></div>
+<div class="cf-topfade" aria-hidden="true"></div>
+<div class="nav-mode-toggle" data-dev-ui role="group" aria-label="Navigation style (experiment)">
+  <button type="button" data-mode="classic" class="interactable">classic</button>
+  <button type="button" data-mode="tabs" class="interactable">tabs</button>
+</div>
+
+<!-- Hero: the compass artwork from Figma ("HERO", 2662:25334), exported as one image for now -->
+<section class="hero-section st-hero">
+  <img class="st-hero-img" src="images/hero-compass@2x.png" width="2940" height="1316" alt="Settlyfe's compass mascot Setty smiling inside a glowing blue dial, with the line “I’ll point you in the right direction.” above it" draggable="false">
+</section>
+
+<main class="main-content">
+
+<!-- ===== Title + summary + tags ===== -->
+<section class="cf-summary">
+  <div class="cf-summary-row">
+    <h1 class="cf-title">Settl<em>y</em>fe</h1>
+    <p class="cf-summary-text">Leading design as a two-sided rental app brought in an AI agent: untangling navigation for tenants and landlords, then designing the agent’s entry points, chat, and actions.</p>
+  </div>
+  <div class="cf-tags">
+    <span class="cf-pill"><span class="cf-icon" style="--icon:url(/settlyfe/icons/asterisk.svg)"></span>AI Product Design</span>
+    <span class="cf-pill"><span class="cf-icon" style="--icon:url(/settlyfe/icons/graph.svg)"></span>Information Architecture</span>
+    <span class="cf-pill"><span class="cf-icon" style="--icon:url(/settlyfe/icons/cursor.svg)"></span>Interaction Design</span>
+    <span class="cf-pill"><span class="cf-icon" style="--icon:url(/settlyfe/icons/compass.svg)"></span>Design Leadership</span>
+    <span class="cf-pill"><span class="cf-icon" style="--icon:url(/settlyfe/icons/apple.svg)"></span>iOS App Design</span>
+  </div>
+</section>
+
+<!-- ===== 01 Overview: highlights + the overview card ===== -->
+<div id="overview" class="st-overview-group">
+
+<!-- Get the highlights (Figma 2663:26158). Images for the cards come later. -->
+<section class="st-section st-highlights" aria-label="Highlights">
+  <h2 class="st-hl-title">Get the highlights.</h2>
+  <div class="st-hl-cards">
+    <article class="st-hl-card">
+      <p class="st-hl-num">01</p>
+      <div class="st-hl-text">
+        <h3 class="st-hl-name">Two roles, one clear structure</h3>
+        <p>I separated tenant and landlord modes from the Furniture and Services mini-apps, and gave each navigation layer one job.</p>
+      </div>
+    </article>
+    <article class="st-hl-card">
+      <p class="st-hl-num">02</p>
+      <div class="st-hl-text">
+        <h3 class="st-hl-name">Chat as a layer, not a destination</h3>
+        <p>Setty opens over the screen it’s talking about, so the app stays the source of truth.</p>
+      </div>
+    </article>
+    <article class="st-hl-card">
+      <p class="st-hl-num">03</p>
+      <div class="st-hl-text">
+        <h3 class="st-hl-name">An agent that asks before it acts</h3>
+        <p>Setty shows its reasoning and recommends next steps, but confirms before anything costs money.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- the overview card (Figma 2858:12940): frosted copy box + role chips on the left,
+     two glowing circles and the phones on the right -->
+<section class="st-section st-overview">
+  <div class="st-ov-art" aria-hidden="true" data-stage-w="700" data-stage-ref="parent">
+    <span class="st-ov-circle st-ov-circle--1"></span>
+    <span class="st-ov-circle st-ov-circle--2"></span>
+    <img class="st-ov-phone st-ov-phone--top" src="images/ov-phone-top.png" width="822" height="302" alt="" draggable="false">
+    <img class="st-ov-phone st-ov-phone--home" src="images/ov-phone-home.png" width="822" height="1351" alt="" draggable="false">
+    <img class="st-ov-phone st-ov-phone--chat" src="images/ov-phone-chat.png" width="822" height="1599" alt="" draggable="false">
+  </div>
+  <div class="st-ov-copy">
+    <div class="st-eyebrow">[01] Overview</div>
+    <h2 class="st-h2">Making room for Agent</h2>
+    <p>Settlyfe is a mobile rental app for tenants and landlords. When it added an AI agent, Setty, I designed its entry points, its chat system, and how it takes actions on users' behalf while keeping them in control.</p>
+    <p>I also led four designers on the rest of the app, directing their work and holding it to a shared visual system. I'm now coding the frontend.</p>
+  </div>
+  <div class="st-ov-chips">
+    <span class="st-chip"><span class="cf-icon" style="--icon:url(../creatify/icons/user.svg)"></span>UX/UI Design Lead</span>
+    <span class="st-chip"><span class="cf-icon" style="--icon:url(../creatify/icons/calendar-blank.svg)"></span>Jan 2026 – Ongoing</span>
+    <span class="st-chip"><span class="cf-icon" style="--icon:url(/settlyfe/icons/spinner-gap.svg)"></span>In development</span>
+    <span class="st-chip"><span class="cf-icon" style="--icon:url(../creatify/icons/pen-nib.svg)"></span>Figma</span>
+    <span class="st-chip"><span class="cf-icon" style="--icon:url(../creatify/icons/palette.svg)"></span>VS Code, GitHub</span>
+  </div>
+</section>
+
+</div><!-- /overview -->
+
+<!-- ===== 02 The problem (Figma 2662:24498) ===== -->
+<section id="problem" class="st-section st-section--gray">
+  <div class="st-inner">
+    <div class="st-group">
+      <div class="st-eyebrow">[02] The problem</div>
+      <h2 class="st-h2">Settlyfe was betting its app on a new AI agent...</h2>
+      <p class="st-p">Settlyfe is a mobile rental app for tenants and landlords, with two mini-apps for furniture and home services. The founders wanted its new AI agent, Setty, to become users' go-to tool. Not just a chatbot or a task list, but something proactive: suggesting next steps, and keeping applications, rentals, and landlord work organized.</p>
+    </div>
+    <div class="st-group">
+      <h2 class="st-h2">...but the app was already a maze.</h2>
+      <p class="st-p">Each feature had been added on its own, without rethinking the whole. When I walked every flow in the app, I found:</p>
+    </div>
+    <div class="st-cards st-cards--4">
+      <article class="st-card st-card--tall">
+        <p class="st-card-num">01</p>
+        <div class="st-card-text">
+          <h3 class="st-card-title">Three competing navigation systems</h3>
+          <p>The dashboard grid, bottom nav and sidebar overlapped instead of forming a hierarchy.</p>
+        </div>
+      </article>
+      <article class="st-card st-card--tall st-card--blue">
+        <p class="st-card-num">02</p>
+        <div class="st-card-text">
+          <h3 class="st-card-title">Duplicate entry points</h3>
+          <p>Find Homes, Applications, Calendar and Roommates each lived in two places.</p>
+        </div>
+      </article>
+      <article class="st-card st-card--tall st-card--grey">
+        <p class="st-card-num">03</p>
+        <div class="st-card-text">
+          <h3 class="st-card-title">No visual hierarchy</h3>
+          <p>Landlord mode and the mini-apps had the same weight as minor tools like Calendar.</p>
+        </div>
+      </article>
+      <article class="st-card st-card--tall st-card--dark">
+        <p class="st-card-num">04</p>
+        <div class="st-card-text">
+          <h3 class="st-card-title">An agent that looked like a badge</h3>
+          <p>“Settlyfe Agent” sat in the header, and shared a name with the human Agents feature.</p>
+        </div>
+      </article>
+    </div>
+    <div class="st-group">
+      <h2 class="st-h2 st-h2--narrow">So before adding the agent, I had to clear a path through it.</h2>
+      <p class="st-p">Putting Setty on top of this structure would have created a fourth way to get around. The agent needed somewhere clear to live, so I started with the navigation.</p>
+    </div>
+    <!-- the original screens with callout pills (Figma 2662:24527): a 1220×700 stage, scaled to fit (settlyfe.js) -->
+    <div class="st-annot" data-stage-w="1220" data-stage-h="700">
+      <div class="st-annot-stage">
+        <img class="st-phone st-annot-shot" style="left:340px" src="images/problem-original-homepage.png" data-full="images/problem-original-homepage.png" width="580" height="1256" alt="Settlyfe's original homepage: a Settlyfe Agent pill in the header, a promo banner, two grids of round tool icons and a bottom nav" loading="lazy">
+        <img class="st-phone st-annot-shot" style="left:670px" src="images/problem-original-sidebar.png" data-full="images/problem-original-sidebar.png" width="580" height="1256" alt="The original sidebar, opened from the profile photo, repeating Applications, Calendar and other items" loading="lazy">
+        <span class="st-callout" style="left:490px; top:0">Agent reads as a badge, not a button</span>
+        <span class="st-callout" style="left:100px; top:239px">Nav 1 · Dashboard grid</span>
+        <span class="st-callout" style="left:-44px; top:301px">Landlord mode = same weight as Calendar</span>
+        <span class="st-callout" style="left:126px; top:618px">Nav 2 · Bottom nav</span>
+        <span class="st-callout" style="left:870px; top:107px">Nav 3 · Sidebar (opened from profile photo)</span>
+        <span class="st-callout" style="left:870px; top:247px">Find Homes, Applications, Calendar… again</span>
+        <span class="st-cap st-annot-cap" style="left:340px">Original homepage</span>
+        <span class="st-cap st-annot-cap" style="left:670px">Original sidebar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The big question (Figma 2662:24552) ===== -->
+<section class="st-section st-section--gray st-hmw" aria-label="The big question">
+  <p class="st-hmw-label">The big question:</p>
+  <p class="st-hmw-text">How might we give an AI agent a clear home<br>in an app that wasn’t built for one?</p>
+</section>
+
+<!-- ===== 03 Structure: iterations (Figma 2662:24636) ===== -->
+<section id="structure" class="st-section">
+  <div class="st-inner">
+    <div class="st-group">
+      <div class="st-eyebrow">[03] Structure</div>
+      <h2 class="st-h2">Removing duplicates didn’t fix the hierarchy</h2>
+      <p class="st-p">My manager gave me free rein to restructure the dashboard, “like the Amazon app, or whatever works.”</p>
+      <p class="st-p">My first version, a “My Tools” grid inspired by a Chinese real-estate super-app, removed duplicates like Find Homes, which appeared in both the tools and the bottom nav. It also added a hamburger icon, since nothing in the original showed that a sidebar existed.</p>
+    </div>
+    <div class="st-panel">
+      <figure class="st-shot" style="--w:240"><img class="st-phone" src="images/problem-original-homepage.png" data-full="images/problem-original-homepage.png" width="580" height="1256" alt="The original homepage" loading="lazy"><figcaption class="st-cap">Original</figcaption></figure>
+      <figure class="st-shot" style="--w:240"><img class="st-phone" src="images/s3-mytools-grid.png" data-full="images/s3-mytools-grid.png" width="480" height="1040" alt="The first redesign: one “My Tools” grid without duplicates, and a hamburger icon" loading="lazy"><figcaption class="st-cap">“My Tools” grid</figcaption></figure>
+    </div>
+    <p class="st-p">But a bigger problem remained. Landlord mode, practically half the app, was still a small icon next to tools like Applications and Calendar. So were the Furniture and Services mini-apps.</p>
+    <div class="st-group">
+      <h2 class="st-h2">Three rounds to separate modes from mini-apps</h2>
+      <p class="st-p">To pull them out of the grid, I took inspiration from DoorDash, another super-app with mini-apps inside it, and made Tenant, Landlord, Furniture and Services four tabs in the header.</p>
+      <p class="st-p">The lead developer and my manager pointed out the flaw: modes aren’t mini-apps. Furniture and Services each have a tenant and a landlord version, so once users were inside one, they couldn’t tell which mode they were in.</p>
+    </div>
+    <div class="st-panel st-panel--cards">
+      <article class="st-version">
+        <p class="st-version-label">Round 01 · Tabs</p>
+        <h3 class="st-card-title">Modes and mini-apps as four tabs</h3>
+        <div class="st-version-screen"><img class="st-phone" style="--w:210" src="images/s3-round1-tabs.png" data-full="images/s3-round1-tabs.png" width="420" height="910" alt="Round 01: Tenant, Landlord, Furniture and Services as four tabs in the header" loading="lazy"></div>
+        <p class="st-version-text">I also swapped the small circular tools for larger white buttons. But Furniture and Services now sat beside Tenant and Landlord as if they were modes.</p>
+      </article>
+      <article class="st-version">
+        <p class="st-version-label">Round 02 · Developer’s workaround</p>
+        <h3 class="st-card-title">Buttons beside the toggle</h3>
+        <div class="st-version-screen"><img class="st-phone st-phone--bare" style="--w:230" src="images/s3-round2-dev-workaround.png" data-full="images/s3-round2-dev-workaround.png" width="456" height="911" alt="Round 02: the developer's temporary header, with buttons beside the mode toggle" loading="lazy"></div>
+        <p class="st-version-text">A temporary fix the developer used while building. It worked, but the header read as a jumble of mismatched controls.</p>
+      </article>
+      <article class="st-version">
+        <p class="st-version-label st-version-label--accent">Round 03 · Final</p>
+        <h3 class="st-card-title">Toggle on top, cards below</h3>
+        <div class="st-version-screen"><img class="st-phone" style="--w:210" src="images/s3-round3-final.png" data-full="images/s3-round3-final.png" width="420" height="910" alt="Round 03: a Tenant/Landlord toggle on top, with Furniture and Services as large image cards below" loading="lazy"></div>
+        <p class="st-version-text">Mode wraps everything; Furniture and Services get large image cards.</p>
+      </article>
+    </div>
+    <p class="st-statement">Mode is which role you’re in.<br>Mini-apps are the products inside it.</p>
+  </div>
+</section>
+
+<!-- ===== 03 Structure: final navigation (Figma 2662:24555), a full-width grey band ===== -->
+<section class="st-band" aria-label="Final navigation">
+  <div class="st-section st-band-inner">
+    <div class="st-inner st-inner--loose">
+      <div class="st-group">
+        <div class="st-eyebrow">[03] Structure · Final navigation</div>
+        <h2 class="st-h2">One job per navigation layer</h2>
+        <p class="st-p">I gave each navigation layer one job, so nothing competed.</p>
+        <div class="st-cards st-cards--3">
+          <article class="st-layer">
+            <div class="st-crop-area"><img class="st-crop" style="--cw:320; --ch:95.6; --pos:100%" src="images/nav-crop-bottomnav.png" width="640" height="1386" alt="The new bottom nav" loading="lazy"></div>
+            <p class="st-layer-num">01</p>
+            <h3 class="st-card-title">Bottom nav</h3>
+            <p class="st-layer-text">Core, high-frequency destinations only.</p>
+          </article>
+          <article class="st-layer">
+            <div class="st-crop-area"><img class="st-crop" style="--cw:220; --ch:176; --pos:29.6%" src="images/nav-crop-dashboard.png" width="440" height="953" alt="The new dashboard's progress card" loading="lazy"></div>
+            <p class="st-layer-num">02</p>
+            <h3 class="st-card-title">Dashboard</h3>
+            <p class="st-layer-text">A personalized launcher: what matters now, not a list of everything.</p>
+          </article>
+          <article class="st-layer">
+            <div class="st-crop-area"><img class="st-crop" style="--cw:220; --ch:193.6; --pos:0%" src="images/nav-new-sidebar.png" width="440" height="953" alt="The new landlord sidebar" loading="lazy"></div>
+            <p class="st-layer-num">03</p>
+            <h3 class="st-card-title">Sidebar</h3>
+            <p class="st-layer-text">Low-frequency and account-level items. (Landlords only, more below.)</p>
+          </article>
+        </div>
+      </div>
+      <div class="st-group">
+        <h2 class="st-h2">A home screen with one clear thing to do</h2>
+        <p class="st-p">A progress card shows the user’s most urgent item, like an application at 45%, and takes them straight to it. First-time users see “Best Homes Near Me” without scrolling. Returning users get the status card on top, since by then they know how to find listings on their own.</p>
+        <div class="st-panel st-panel--white">
+          <figure class="st-shot" style="--w:260"><img class="st-phone" src="images/home-first-time.png" data-full="images/home-first-time.png" width="520" height="1126" alt="Homepage for a first-time user, with Best Homes Near Me visible" loading="lazy"><figcaption class="st-cap">First-time user</figcaption></figure>
+          <figure class="st-shot" style="--w:260"><img class="st-phone" src="images/home-returning-none.png" data-full="images/home-returning-none.png" width="520" height="1126" alt="Homepage for a returning user with no application" loading="lazy"><figcaption class="st-cap">Returning · no application</figcaption></figure>
+          <figure class="st-shot" style="--w:260"><img class="st-phone" src="images/home-returning-active.png" data-full="images/home-returning-active.png" width="520" height="1126" alt="Homepage for a returning user, with an application at 45% on top" loading="lazy"><figcaption class="st-cap">Returning · active application</figcaption></figure>
+        </div>
+      </div>
+      <div class="st-group">
+        <h2 class="st-h2">The sidebar: a split decision</h2>
+        <p class="st-p">I argued against keeping a sidebar at all. Three ways to navigate is too many to learn, and the profile photo, the only way to open it, doesn’t signal a menu. The lead developer wanted to keep it.</p>
+        <p class="st-p">Tenants lost the sidebar entirely; tapping their photo now opens a small account sheet. Landlords kept it as their core navigation, with a visible hamburger icon and items grouped into landlord work and account and support. Design QA flagged that landlords couldn’t find Furniture and Services from the portal, so the sidebar links to both.</p>
+        <div class="st-panel st-panel--white">
+          <figure class="st-shot" style="--w:260"><img class="st-phone st-phone--bare" src="images/sidebar-tenant-sheet.png" data-full="images/sidebar-tenant-sheet.png" width="520" height="1126" alt="After: tapping the photo opens a small tenant account sheet" loading="lazy"><figcaption class="st-cap">After · tenant account sheet</figcaption></figure>
+          <figure class="st-shot" style="--w:260"><img class="st-phone st-phone--bare" src="images/sidebar-landlord.png" data-full="images/sidebar-landlord.png" width="776" height="1680" alt="After: the landlord portal with the new sidebar open, behind a hamburger icon" loading="lazy"><figcaption class="st-cap">After · landlord sidebar</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 Agent: where it lives (Figma 2662:24672) ===== -->
+<section id="agent" class="st-section">
+  <div class="st-inner st-inner--loose">
+    <div class="st-group">
+      <div class="st-eyebrow">[04] Agent · Where it lives</div>
+      <h2 class="st-h2">From a header badge to a button on every screen</h2>
+      <p class="st-p">Setty moved from a header badge to a floating button available everywhere, with its own hub for ongoing work. Each step made the agent easier to find and clearer about what it does.</p>
+    </div>
+    <div class="st-cards st-cards--4">
+      <article class="st-entry">
+        <div class="st-crop-area"><img class="st-crop" style="--cw:250; --ch:100; --pos:4.8%" src="images/entry-original.png" width="500" height="1083" alt="The original header with a “Settlyfe Agent” pill" loading="lazy"></div>
+        <p class="st-version-label st-version-label--accent">Original</p>
+        <h3 class="st-card-title">“Settlyfe Agent” pill in the header</h3>
+        <p class="st-version-text">Read as a badge, not a button; confused with human Agents.</p>
+      </article>
+      <article class="st-entry">
+        <div class="st-crop-area"><img class="st-crop" style="--cw:250; --ch:81.3; --pos:100%" src="images/entry-redesign1.png" width="500" height="1083" alt="Redesign 1: an ornate centre button in the bottom nav" loading="lazy"></div>
+        <p class="st-version-label st-version-label--accent">Redesign 1</p>
+        <h3 class="st-card-title">Center button in the bottom nav</h3>
+        <p class="st-version-text">Cramped, and the ornate button read as decoration. It also sat in a different spot from Setty’s floating button on other screens.</p>
+      </article>
+      <article class="st-entry">
+        <div class="st-crop-area"><img class="st-crop" style="--cw:200; --ch:138.7; --pos:27.5%" src="images/entry-redesign2.png" width="400" height="867" alt="Redesign 2: a “Your AI Agent” hero card on the homepage" loading="lazy"></div>
+        <p class="st-version-label st-version-label--accent">Redesign 2</p>
+        <h3 class="st-card-title">“Your AI Agent” hero card on the homepage</h3>
+        <p class="st-version-text">Visible, but only on one screen.</p>
+      </article>
+      <article class="st-entry st-entry--dark">
+        <div class="st-crop-area"><img class="st-crop" style="--cw:250; --ch:81.3; --pos:100%" src="images/entry-final.png" width="500" height="1083" alt="Final: a floating Setty button beside the bottom nav" loading="lazy"></div>
+        <p class="st-version-label">Final</p>
+        <h3 class="st-card-title">Floating button on every screen + Your Tasks hub</h3>
+        <p class="st-version-text">Always one tap away, in the same spot whether or not the nav is showing, with a home for ongoing work.</p>
+      </article>
+    </div>
+    <div class="st-group">
+      <h2 class="st-h2">Your Tasks: the agent’s home base</h2>
+      <p class="st-p">Tapping Setty’s button or the “Your AI Agent” card on the homepage opens Your Tasks, Setty’s home page. Tapping the homepage’s progress card opens that specific task, with a back arrow to the full list. The page shows what needs attention (an active application, a plumber on the way), what’s coming up, and recent chats. Landlords get the same structure built around their work: urgent maintenance, expiring leases, pending applicants.</p>
+      <p class="st-p">The founders didn’t want Setty to become just a task hub, so the page opens with a suggestion from Setty and a way into chat, not only a list.</p>
+      <div class="st-panel st-panel--tasks">
+        <div class="st-ways">
+          <h3 class="st-card-title">Three ways into chat, each for a different intent</h3>
+          <div class="st-way"><span class="st-way-num">01</span><div><p class="st-way-name">Open Chat</p><p class="st-way-text">Start something new.</p></div></div>
+          <div class="st-way"><span class="st-way-num">02</span><div><p class="st-way-name">Recent chats</p><p class="st-way-text">Pick up a past conversation.</p></div></div>
+          <div class="st-way"><span class="st-way-num">03</span><div><p class="st-way-name">Floating button, tapped again</p><p class="st-way-text">A quick shortcut to the chat overlay.</p></div></div>
+        </div>
+        <figure class="st-shot" style="--w:300"><img class="st-phone" src="images/tasks-tenant.png" data-full="images/tasks-tenant.png" width="600" height="1807" alt="Tenant Your Tasks: a suggestion from Setty, an active application, a service request, upcoming items and recent chats" loading="lazy"><figcaption class="st-cap">Tenant · Your Tasks</figcaption></figure>
+        <figure class="st-shot" style="--w:300"><img class="st-phone" src="images/tasks-landlord.png" data-full="images/tasks-landlord.png" width="600" height="1704" alt="Landlord Your Tasks: urgent maintenance, expiring leases, pending applicants, quick actions and recent chats" loading="lazy"><figcaption class="st-cap">Landlord · Your Tasks</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 Agent: chat as a layer (Figma 2662:24739) ===== -->
+<section class="st-section" aria-label="Chat as a layer">
+  <div class="st-inner st-inner--loose">
+    <div class="st-group">
+      <div class="st-eyebrow">[04] Agent · Chat as a layer</div>
+      <h2 class="st-h2">Chat as a layer, not a destination</h2>
+      <blockquote class="st-pull">In ChatGPT, chat is the product. In Settlyfe, the product UI is the source of truth, and the agent reads and acts on top of it.</blockquote>
+      <p class="st-p">Setty’s chat opens as a bottom sheet over the current screen. My first instinct was full screen, since chat felt like the main way to use the agent. But if Setty says “your co-applicant hasn’t finished their part,” the user should see the application behind the sheet that shows it. A full-screen chat would cut that link and make Setty feel like a separate app inside the app.</p>
+    </div>
+    <div class="st-panel">
+      <figure class="st-shot" style="--w:245"><img class="st-phone" src="images/chat-01-active-application.png" data-full="images/chat-01-active-application.png" width="490" height="1062" alt="An active application's task page" loading="lazy"><figcaption class="st-cap">01 Active application</figcaption></figure>
+      <figure class="st-shot" style="--w:245"><img class="st-phone" src="images/chat-02-whats-blocking.png" data-full="images/chat-02-whats-blocking.png" width="490" height="1062" alt="Setty's chat opening as a bottom sheet over the application, asked what's blocking it" loading="lazy"><figcaption class="st-cap">02 “What’s blocking it?”</figcaption></figure>
+      <figure class="st-shot" style="--w:245"><img class="st-phone" src="images/chat-03-answer.png" data-full="images/chat-03-answer.png" width="490" height="1062" alt="Setty's answer, with the application still visible behind the sheet" loading="lazy"><figcaption class="st-cap">03 Answer, app still visible</figcaption></figure>
+      <figure class="st-shot" style="--w:245"><img class="st-phone" src="images/chat-04-next-step.png" data-full="images/chat-04-next-step.png" width="490" height="1062" alt="Setty suggesting a next step" loading="lazy"><figcaption class="st-cap">04 Suggested next step</figcaption></figure>
+    </div>
+    <div class="st-group">
+      <h2 class="st-h2">Two layers: temporary and persistent</h2>
+      <div class="st-cards st-cards--2">
+        <article class="st-card st-card--blue st-card--pad">
+          <p class="st-card-num st-card-num--sm">01</p>
+          <h3 class="st-card-big">Temporary</h3>
+          <p>The chat overlay, for quick questions and actions tied to what’s on screen.</p>
+        </article>
+        <article class="st-card st-card--dark st-card--pad">
+          <p class="st-card-num st-card-num--sm">02</p>
+          <h3 class="st-card-big">Persistent</h3>
+          <p>Your Tasks, chat history and the messages thread, which hold ongoing work.</p>
+        </article>
+      </div>
+      <p class="st-p">The overlay’s size is up to the user: they can swipe it up to full screen whenever they want more room. Keeping it an overlay by default makes Setty feel lightweight, something to pull up on any page and put away just as quickly.</p>
+    </div>
+    <div class="st-group">
+      <h2 class="st-h2">Keeping history clean</h2>
+      <p class="st-p">A conversation is only saved once the user sends a message and Setty assigns a topic label, like “Application · Home Search.” Otherwise every open-and-close of the overlay would fill history with empty chats. The history screen keeps the current chat highlighted and reachable, so users can browse without losing their place.</p>
+      <div class="st-panel">
+        <figure class="st-shot" style="--w:210"><img class="st-phone" src="images/hist-01-new-chat.png" data-full="images/hist-01-new-chat.png" width="420" height="910" alt="A new chat with no label yet" loading="lazy"><figcaption class="st-cap">01 New chat, no label</figcaption></figure>
+        <figure class="st-shot" style="--w:210"><img class="st-phone" src="images/hist-02-label.png" data-full="images/hist-02-label.png" width="420" height="910" alt="The chat gets a topic label after the first message" loading="lazy"><figcaption class="st-cap">02 Label after first message</figcaption></figure>
+        <figure class="st-shot" style="--w:210"><img class="st-phone" src="images/hist-03-history.png" data-full="images/hist-03-history.png" width="420" height="910" alt="Chat history, with the current chat on top" loading="lazy"><figcaption class="st-cap">03 History, current chat on top</figcaption></figure>
+        <figure class="st-shot" style="--w:210"><img class="st-phone" src="images/hist-04-search.png" data-full="images/hist-04-search.png" width="420" height="910" alt="Searching chat history" loading="lazy"><figcaption class="st-cap">04 Search</figcaption></figure>
+        <figure class="st-shot" style="--w:210"><img class="st-phone" src="images/hist-05-past-chat.png" data-full="images/hist-05-past-chat.png" width="420" height="910" alt="A past chat opened from history" loading="lazy"><figcaption class="st-cap">05 Past chat opened</figcaption></figure>
+      </div>
+    </div>
+    <div class="st-split">
+      <div class="st-split-text">
+        <p class="st-cap">Small moment</p>
+        <h2 class="st-h2">One chat system for the whole app</h2>
+        <p class="st-p">I also redesigned the chat component used across the app. The same system now powers general messages, Furniture and Services live support, and Setty, so every conversation looks and behaves the same way.</p>
+      </div>
+      <div class="st-split-shots">
+        <figure class="st-shot" style="--w:200"><img class="st-phone" src="images/msg-chat-log.png" data-full="images/msg-chat-log.png" width="400" height="867" alt="A message thread in the redesigned chat component" loading="lazy"></figure>
+        <figure class="st-shot" style="--w:200"><img class="st-phone" src="images/msg-voice.png" data-full="images/msg-voice.png" width="400" height="867" alt="A sent voice message" loading="lazy"></figure>
+        <figure class="st-shot" style="--w:200"><img class="st-phone" src="images/msg-file-upload.png" data-full="images/msg-file-upload.png" width="400" height="867" alt="The file upload menu" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 Agent: an agent that acts (Figma 2662:24811 + 2662:24871) ===== -->
+<section class="st-section" aria-label="An agent that acts">
+  <div class="st-inner st-inner--loose">
+    <div class="st-group">
+      <div class="st-eyebrow">[04] Agent · An agent that acts</div>
+      <h2 class="st-h2">Designing for an agent that acts</h2>
+      <p class="st-p">Setty doesn’t just answer questions. It searches listings, reads leases, books plumbers and sends reminders. Each moment needed the user to understand what Setty was doing and stay in control of anything with consequences.</p>
+    </div>
+    <div class="st-box">
+      <div class="st-group">
+        <h3 class="st-h2">Asking the right questions</h3>
+        <p class="st-p">For tasks that need specific inputs, like a landlord searching for an investment property, Setty asks one question at a time with the right input for each. Users can skip a question, and typing in the regular chat bar skips the questions entirely.</p>
+      </div>
+      <div class="st-row">
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/q-1-location.png" data-full="images/q-1-location.png" width="416" height="901" alt="Setty asking for a location, with autocomplete" loading="lazy"><figcaption class="st-cap">Autocomplete · location</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/q-2-budget.png" data-full="images/q-2-budget.png" width="416" height="901" alt="Setty asking for a budget, with a number input" loading="lazy"><figcaption class="st-cap">Number · budget</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/q-3-type.png" data-full="images/q-3-type.png" width="416" height="901" alt="Setty asking for property types, with checkboxes" loading="lazy"><figcaption class="st-cap">Multi-select · type</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/q-4-goals.png" data-full="images/q-4-goals.png" width="416" height="901" alt="Setty asking for goals, with radio buttons" loading="lazy"><figcaption class="st-cap">Single-select · goals</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/q-5-typing.png" data-full="images/q-5-typing.png" width="416" height="901" alt="Typing a message in the chat bar instead, which skips the questions" loading="lazy"><figcaption class="st-cap">Typing skips it all</figcaption></figure>
+      </div>
+    </div>
+    <div class="st-split">
+      <div class="st-split-text">
+        <h3 class="st-h2">Showing its work</h3>
+        <p class="st-p">While Setty searches or reads a document, a checklist shows each step: “Location: Fremont, CA,” “Comparing projected rental income,” “Ranking the strongest matches.” When it’s done, the checklist collapses into one line.</p>
+        <p class="st-p">When nothing fits, Setty says so and suggests loosening the criteria, instead of padding results with weak matches.</p>
+      </div>
+      <div class="st-split-shots">
+        <figure class="st-shot" style="--w:220"><img class="st-phone" src="images/work-1-working.png" data-full="images/work-1-working.png" width="440" height="953" alt="Setty working through a checklist of search steps" loading="lazy"><figcaption class="st-cap">Working</figcaption></figure>
+        <figure class="st-shot" style="--w:220"><img class="st-phone" src="images/work-2-collapsed.png" data-full="images/work-2-collapsed.png" width="440" height="953" alt="The finished checklist collapsed into one line above property cards" loading="lazy"><figcaption class="st-cap">Done · collapsed</figcaption></figure>
+        <figure class="st-shot" style="--w:220"><img class="st-phone" src="images/work-3-no-matches.png" data-full="images/work-3-no-matches.png" width="440" height="953" alt="Setty saying there are no strong matches and suggesting looser criteria" loading="lazy"><figcaption class="st-cap">No strong matches</figcaption></figure>
+      </div>
+    </div>
+    <div class="st-split st-split--flip">
+      <div class="st-split-shots">
+        <figure class="st-shot" style="--w:240"><img class="st-phone" src="images/results-cards-first.png" data-full="images/results-cards-first.png" width="480" height="1310" alt="Swipeable listing cards first, then a written comparison" loading="lazy"><figcaption class="st-cap">Cards first, then why</figcaption></figure>
+        <figure class="st-shot" style="--w:240"><img class="st-phone" src="images/results-expanded.png" data-full="images/results-expanded.png" width="480" height="1040" alt="A listing card expanded" loading="lazy"><figcaption class="st-cap">Expanded card</figcaption></figure>
+      </div>
+      <div class="st-split-text">
+        <h3 class="st-h2">Results before explanation</h3>
+        <p class="st-p">For listings, Setty sends swipeable cards first and the written comparison after (“Best for: quieter, commute-friendly living”). That way users can scan the photos first, then read why each one fits.</p>
+      </div>
+    </div>
+    <div class="st-group">
+      <h3 class="st-h2">Actions that respect permissions</h3>
+      <p class="st-p">The apply button changes with the listing and the user, so Setty never offers an action the landlord hasn’t allowed.</p>
+      <div class="st-cards st-cards--4">
+        <article class="st-state">
+          <div class="st-state-screen"><img class="st-phone" src="images/apply-1-quick.png" data-full="images/apply-1-quick.png" width="480" height="1040" alt="A listing with a Quick apply button" loading="lazy"></div>
+          <p class="st-layer-num">01</p>
+          <h3 class="st-card-title">Quick apply</h3>
+          <p class="st-layer-text">Direct apply allowed · saved info</p>
+        </article>
+        <article class="st-state">
+          <div class="st-state-screen"><img class="st-phone" src="images/apply-2-start.png" data-full="images/apply-2-start.png" width="480" height="1040" alt="A listing with a Start application button" loading="lazy"></div>
+          <p class="st-layer-num">02</p>
+          <h3 class="st-card-title">Start application</h3>
+          <p class="st-layer-text">Direct apply allowed · no saved info</p>
+        </article>
+        <article class="st-state">
+          <div class="st-state-screen"><img class="st-phone" src="images/apply-3-request.png" data-full="images/apply-3-request.png" width="480" height="1040" alt="A listing with a Request to apply button" loading="lazy"></div>
+          <p class="st-layer-num">03</p>
+          <h3 class="st-card-title">Request to apply</h3>
+          <p class="st-layer-text">Owner restricts direct applications</p>
+        </article>
+        <article class="st-state">
+          <div class="st-state-screen"><img class="st-phone" src="images/apply-4-rent-now.png" data-full="images/apply-4-rent-now.png" width="480" height="1040" alt="A short-stay listing with a Rent now button" loading="lazy"></div>
+          <p class="st-layer-num">04</p>
+          <h3 class="st-card-title">Rent now</h3>
+          <p class="st-layer-text">Short stay (under 7 days)</p>
+        </article>
+      </div>
+    </div>
+    <div class="st-box">
+      <div class="st-group">
+        <h3 class="st-h2">Friction at the right moment</h3>
+        <p class="st-p">Our team’s design QA flagged that Setty could book a paid service with no clear final check, and the fix was assigned to me. Canceling uses a light bottom sheet. Confirming, where the user commits money, uses a centered modal that makes them stop and read. Editing details sends users to the existing Services screens, so there’s no second version of the same form.</p>
+      </div>
+      <div class="st-row">
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/book-1-proposes.png" data-full="images/book-1-proposes.png" width="416" height="901" alt="Setty proposing a booking in chat" loading="lazy"><figcaption class="st-cap">Setty proposes a booking</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone st-phone--top" style="aspect-ratio:416/901" src="images/book-2-review.png" data-full="images/book-2-review.png" width="416" height="1753" alt="Reviewing the booking details" loading="lazy"><figcaption class="st-cap">Review details</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/book-3-cancel.png" data-full="images/book-3-cancel.png" width="416" height="901" alt="Canceling in a light bottom sheet" loading="lazy"><figcaption class="st-cap">Cancel · bottom sheet</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/book-4-confirm.png" data-full="images/book-4-confirm.png" width="416" height="901" alt="Confirming in a centered modal" loading="lazy"><figcaption class="st-cap">Confirm · modal</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/book-5-confirmed.png" data-full="images/book-5-confirmed.png" width="416" height="901" alt="Booking confirmed and logged in the chat" loading="lazy"><figcaption class="st-cap">Booked, logged in chat</figcaption></figure>
+      </div>
+    </div>
+    <p class="st-statement">Setty proposes.<br>The person decides.</p>
+  </div>
+</section>
+
+<!-- ===== 05 Setty: mascot + onboarding (Figma 2662:24937) ===== -->
+<section id="setty" class="st-section">
+  <div class="st-inner st-inner--loose">
+    <div class="st-group">
+      <div class="st-eyebrow">[05] Setty · Mascot + onboarding</div>
+      <h2 class="st-h2">Giving the agent a face</h2>
+      <p class="st-p">Setty is a compass star: a compass for guidance, a star for intelligence. The brief was an agent that feels friendly but professional, conveys intelligence, and makes renting approachable.</p>
+      <p class="st-p">Early concepts explored animals and characters: a dog, a husky, a robot, a bluebird, a wolf in a suit. I explored my own directions in Figma vectors.</p>
+    </div>
+    <div class="st-cards st-cards--2 st-explore">
+      <div class="st-explore-box st-explore-box--dark">
+        <p class="st-version-label">Early concepts</p>
+        <div class="st-concepts">
+          <img src="images/concept-1.jpg" data-full="images/concept-1.jpg" style="aspect-ratio:262/161" width="1100" height="825" alt="Early concept: a cartoon dog mascot sheet" loading="lazy">
+          <img src="images/concept-2.jpg" data-full="images/concept-2.jpg" width="1100" height="825" alt="Early concept: a bluebird mascot sheet" loading="lazy">
+          <img src="images/concept-3.jpg" data-full="images/concept-3.jpg" width="1100" height="825" alt="Early concept: a robot mascot sheet" loading="lazy">
+          <img src="images/concept-4.jpg" data-full="images/concept-4.jpg" width="1100" height="825" alt="Early concept: a wolf in a suit mascot sheet" loading="lazy">
+        </div>
+      </div>
+      <div class="st-explore-box">
+        <p class="st-version-label st-version-label--accent">My vector explorations</p>
+        <img class="st-vectors" src="images/mascot-vectors.png" width="839" height="1215" alt="Melody's vector mascot explorations: small blob characters, stars and compass-star faces" loading="lazy">
+      </div>
+    </div>
+    <div class="st-cards st-cards--4">
+      <article class="st-dir"><p class="st-layer-num">Dog</p><h3 class="st-card-title">Friendly</h3><p class="st-layer-text">…but not authoritative enough.</p></article>
+      <article class="st-dir"><p class="st-layer-num">Owl</p><h3 class="st-card-title">The obvious “smart” animal</h3><p class="st-layer-text">…and overused for that reason.</p></article>
+      <article class="st-dir"><p class="st-layer-num">Orb</p><h3 class="st-card-title">Generic</h3><p class="st-layer-text">Orbs are everywhere for AI agents, like Wix’s Aria.</p></article>
+      <article class="st-dir st-dir--pick"><p class="st-layer-num">Compass star ✓</p><h3 class="st-card-title">Says “guidance” without being an animal</h3><p class="st-layer-text">Scales from app icon to mascot to animation without changing shape.</p></article>
+    </div>
+    <p class="st-p">To personify the agent, it needed a name. I set up a call with our marketing lead to decide on the name and the mascot together. We chose Setty: short, friendly, and drawn from the app’s own name.</p>
+    <div class="st-box">
+      <div class="st-group">
+        <h3 class="st-h2">Onboarding, led by Setty</h3>
+        <p class="st-p">New users get a short walkthrough led by Setty: a welcome, where to find Setty, the Furniture and Services cards, and mode switching. The goal was to make sure no first-time user missed the core navigation. Tapping anywhere advances a step, and the app underneath stays locked: tapping the Setty button just moves to the next step instead of opening chat.</p>
+      </div>
+      <!-- (a GIF of the coded walkthrough goes here later) -->
+      <div class="st-row">
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/onb-1-welcome.png" data-full="images/onb-1-welcome.png" width="416" height="901" alt="Onboarding step 1: Setty says hey and welcomes the user" loading="lazy"><figcaption class="st-cap">01 Welcome</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/onb-2-ai-button.png" data-full="images/onb-2-ai-button.png" width="416" height="901" alt="Onboarding step 2: Setty points to its floating button" loading="lazy"><figcaption class="st-cap">02 Meet the AI button</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/onb-3-furniture-services.png" data-full="images/onb-3-furniture-services.png" width="416" height="901" alt="Onboarding step 3: the Furniture and Services cards" loading="lazy"><figcaption class="st-cap">03 Furniture &amp; Services</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/onb-4-mode-switching.png" data-full="images/onb-4-mode-switching.png" width="416" height="901" alt="Onboarding step 4: switching between tenant and landlord modes" loading="lazy"><figcaption class="st-cap">04 Mode switching</figcaption></figure>
+        <figure class="st-shot" style="--w:208"><img class="st-phone" src="images/onb-5-done.png" data-full="images/onb-5-done.png" width="416" height="901" alt="Onboarding step 5: you're all set" loading="lazy"><figcaption class="st-cap">05 Done</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 Outcome + reflection (Figma 2662:25265) ===== -->
+<section id="reflection" class="st-section">
+  <div class="st-inner">
+    <div class="st-group">
+      <div class="st-eyebrow">[06] Outcome + reflection</div>
+      <h2 class="st-h2">What I’m taking with me</h2>
+      <p class="st-p">The main app, including all the work here, is still in development. The remaining step is aligning the web and mobile AI designs. There’s no usage data yet; I’ll update this section after launch.</p>
+    </div>
+    <div class="st-cards st-cards--3">
+      <article class="st-rf"><p class="st-card-num st-card-num--sm">01</p><h3 class="st-rf-title">The back end shapes the interface</h3><p>The modes problem appeared after I thought navigation was done. Talking to engineering earlier would have caught it sooner.</p></article>
+      <article class="st-rf"><p class="st-card-num st-card-num--sm">02</p><h3 class="st-rf-title">You can’t design what the agent can’t do yet</h3><p>For some flows, like building a full room plan, I stopped at the entry point because the agent’s real capabilities weren’t defined. Pinning those down early is part of the design work.</p></article>
+      <article class="st-rf"><p class="st-card-num st-card-num--sm">03</p><h3 class="st-rf-title">The agent isn’t fully integrated yet</h3><p>Setty mostly lives in its chat and Your Tasks. It doesn’t yet appear inside the screens it talks about, like the application page. That’s the next step toward a layer on the product, not a feature beside it.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- the end: "Fin." (same as Creatify), with the case-study list under it -->
+<section class="cf-fin" aria-label="End of the case study">
+  <p class="cf-fin-text"><span class="cf-fin-l">F</span><em class="cf-fin-l">i</em><span class="cf-fin-l">n</span><span class="cf-fin-l">.</span></p>
+  <nav aria-label="Case studies">
+    <ul class="cf-fin-links">
+      <li><a href="../creatify/" class="interactable"><span class="num">01</span>creatify</a></li>
+      <li><a href="./" class="interactable is-current" aria-current="page"><span class="num">02</span>settlyfe</a></li>
+      <li><a href="../deep24/" class="interactable"><span class="num">03</span>deep24</a></li>
+      <li><a href="../pent-up/" class="interactable"><span class="num">04</span>pent up</a></li>
+      <li><a href="../knouri/" class="interactable"><span class="num">05</span>knouri</a></li>
+    </ul>
+  </nav>
+</section>
+
+</main>
+
+<div class="image-modal" id="imageModal">
+  <span class="modal-close">&times;</span>
+  <img class="modal-content" id="modalImage" loading="lazy">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="../js/favicon.js?v=4"></script>
+<script src="../js/dev-ui.js?v=5"></script>
+<script src="../js/sparkle-cursor.js?v=4"></script>
+<script src="../js/page-wipe.js?v=32"></script>
+<script src="../js/nav-tabs.js?v=32"></script>
+<script src="main.js?v=1"></script>
+<script src="../creatify/lightbox.js?v=3"></script>
+<script src="settlyfe.js?v=2"></script>
+<script src="../js/fin-letters.js?v=2"></script>
+  <script src="../js/companion-blend.js?v=5"></script>
+</body>
+</html>

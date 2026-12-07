@@ -9,15 +9,14 @@
 // Labels are the old splash labels ("[ work ]", "[ deep24 ]"…), so every place
 // that used to set the label text just hands it to render() instead.
 (function () {
-  // a project: its card's colour, navy text, its name and number. Numbers count only
-  // the finished case studies, so settlyfe (a "coming soon" card with no page yet)
-  // has none and doesn't shift the others.
+  // a project: its card's colour, navy text, its name and number (the homepage card order;
+  // settlyfe got its case study 2026-12-07, so it's 02 now and the rest moved down one).
   const PROJECTS = {
     'creatify': { num: '01', bg: '#D2ABFF' },
-    'settlyfe': { num: '',   bg: '#83E7FF' },
-    'deep24':   { num: '02', bg: '#EFEDF8' },
-    'pent up':  { num: '03', bg: '#F5B7FF' },
-    'knouri':   { num: '04', bg: '#D1FFA4' },
+    'settlyfe': { num: '02', bg: '#A5D0FF' },   // (the case study's lighter blue, not the card's aqua)
+    'deep24':   { num: '03', bg: '#EFEDF8' },
+    'pent up':  { num: '04', bg: '#F5B7FF' },
+    'knouri':   { num: '05', bg: '#D1FFA4' },
   };
   const PROJECT_TEXT = '#000180';
 

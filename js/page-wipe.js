@@ -5,7 +5,7 @@
 //  • Leaving: links to the homepage or another project first slide the splash
 //    up over the screen, then navigate — the next page opens under the same splash.
 (function () {
-  const PROJECT_LABELS = { 'creatify': '[ creatify ]', 'deep24': '[ deep24 ]', 'knouri': '[ knouri ]', 'pent-up': '[ pent up ]', 'contact': '[ say hi ]' };
+  const PROJECT_LABELS = { 'creatify': '[ creatify ]', 'settlyfe': '[ settlyfe ]', 'deep24': '[ deep24 ]', 'knouri': '[ knouri ]', 'pent-up': '[ pent up ]', 'contact': '[ say hi ]' };
 
   // ---------- entering ----------
   const overlay = document.getElementById('page-entry-overlay');

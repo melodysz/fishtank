@@ -4630,3 +4630,15 @@ html :is(.rs-chart, .rs-themes) { border-radius: var(--r-xs) !important; }
   letter-spacing: -0.05em;
 }
 
+
+/* ---------- text column: LEFT-ALIGNED (Melody, 2026-12-07; replaces the centred 1100 column) ----------
+   Same format as the Settlyfe page: each section's content starts at the section's own left
+   padding, so every heading + paragraph shares one left edge. Pictures + panels use the full
+   width; reading text stops at 820, headings at 1000. The overview text starts on that same edge. */
+:root { --cf-wide-w: 100%; }
+.cf-inner { max-width: none; margin: 0; }
+.cf-body, .cf-head--v2 .cf-body, .nav-pass .cf-body,
+.cf-inner > p, .cf-group > p { max-width: 820px; }
+.cf-h2, .cf-head--v2 .cf-h2, .pb-intro .cf-h2 { max-width: 1000px; }
+.pb-three { max-width: 1000px; margin: 56px 0 0; }
+.cf-overview { --ov-pl: clamp(20px, 5vw, 72px); }   /* (= the sections' --cf-pad-x) */

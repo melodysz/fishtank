@@ -1293,7 +1293,7 @@ onStart: () => {
       layoutCards();
       hideAward();
       hideBadge();
-      gsap.killTweensOf(badgeEl);
+      if (badgeEl) gsap.killTweensOf(badgeEl);
       gsap.killTweensOf(awardEl);
       if (badgeEl) { badgeEl._currentLift = 0; badgeEl._targetLift = 0; }
       if (awardEl) { awardEl._currentLift = 0; awardEl._targetLift = 0; }
@@ -1880,14 +1880,14 @@ const N = cards.length;
 // Carousel order (matches the cards and pills in index.html)
 const projectURLs = [
   'creatify/', // 0 creatify — live HTML card
-  '',          // 1 settlyfe (coming soon)
+  'settlyfe/', // 1
   'deep24/',   // 2
   'pent-up/',  // 3
   'knouri/',   // 4
 ];
 const PENT_UP_INDEX = 3;   // card that shows the "winner" award
-const SETTLYFE_INDEX = 1;  // card that shows the "coming soon" badge
-const projectWipeLabels = ['[ creatify ]', '', '[ deep24 ]', '[ pent up ]', '[ knouri ]'];
+const SETTLYFE_INDEX = 1;  // (its "coming soon" badge is gone: the case study is live)
+const projectWipeLabels = ['[ creatify ]', '[ settlyfe ]', '[ deep24 ]', '[ pent up ]', '[ knouri ]'];
 
 // Slide the navy splash up (same as the [ work ] wipe), then open the project.
 // The project page starts under the same splash and slides it away, so the
@@ -3105,7 +3105,7 @@ onLeaveBack: () => {
     hideAward();
     hideBadge();
     // Hard reset badge and award to avoid stuck state
-    gsap.killTweensOf(badgeEl);
+    if (badgeEl) gsap.killTweensOf(badgeEl);
     gsap.killTweensOf(awardEl);
     if (badgeEl) { badgeEl.style.transition = ''; }
     if (awardEl) { awardEl.style.transition = ''; }
@@ -3300,7 +3300,7 @@ window.addEventListener('load', () => {
       gsap.set(".hero-star", { autoAlpha: 0 });
       gsap.set("#blackCover, .section-2-backdrop-black", { opacity: 1 });
       onPageScrollLayout();
-      gsap.killTweensOf(badgeEl);
+      if (badgeEl) gsap.killTweensOf(badgeEl);
 gsap.killTweensOf(awardEl);
 if (badgeEl) { badgeEl._currentLift = 0; badgeEl._targetLift = 0; }
 if (awardEl) { awardEl._currentLift = 0; awardEl._targetLift = 0; }
