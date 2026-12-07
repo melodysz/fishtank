@@ -479,7 +479,7 @@ body, html { margin: 0; padding: 0; }
   height: 120%;
   object-fit: cover;
   object-position: top center;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   will-change: transform;
 }
 
@@ -585,7 +585,7 @@ body, html { margin: 0; padding: 0; }
 p {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 30px;
   margin-bottom: 20px;
 }
@@ -699,8 +699,8 @@ h3 {
 
 .hero-summary {
   font-family: 'PP Neue Montreal', sans-serif;
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 16px;
   color: var(--text-dark);
 }
@@ -742,7 +742,7 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .large-image-section.image-loaded { animation: none; background: transparent; min-height: unset; }
@@ -751,7 +751,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
   object-fit: cover;
   object-position: center 45%;
   opacity: 0;
@@ -859,8 +859,8 @@ h3 {
 .results-text {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin: 0;
 }
 
@@ -881,7 +881,7 @@ h3 {
 .conclusion-inner { text-align: center; padding: 40px; max-width: 300px; }
 .conclusion-label { font-family: "Xanh Mono", monospace; font-style: italic; font-size: 30px; line-height: 30px; letter-spacing: -0.05em; margin-bottom: 4px; }
 .conclusion-asterisk { font-family: "Xanh Mono", monospace; font-size: 20px; margin-bottom: -4px; display: block; line-height: 1; }
-.conclusion-text { font-family: 'PP Neue Montreal', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.6; margin: 0; }
+.conclusion-text { font-family: 'PP Neue Montreal', sans-serif; font-weight: 300; font-size: 18px; line-height: 30px; margin: 0; }
 
 /* ================================
    MARKET AUDIT
@@ -912,12 +912,12 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .market-audit-image.image-loaded { animation: none; background: transparent; min-height: unset; }
 
-.market-audit-image img { width: 90%; height: auto; display: block; border-radius: 30px; opacity: 0; transition: opacity 0.4s ease; }
+.market-audit-image img { width: 90%; height: auto; display: block; border-radius: 15px; opacity: 0; transition: opacity 0.4s ease; }
 .market-audit-image img.loaded { opacity: 1; }
 
 .audit-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
@@ -956,11 +956,11 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .unsent-project-image.image-loaded { animation: none; background: transparent; min-height: unset; }
-.unsent-project-image img { width: 100%; height: auto; display: block; border-radius: 22px; opacity: 0; transition: opacity 0.4s ease; }
+.unsent-project-image img { width: 100%; height: auto; display: block; border-radius: 15px; opacity: 0; transition: opacity 0.4s ease; }
 .unsent-project-image img.loaded { opacity: 1; }
 
 .unsent-analysis { width: 100%; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 80px; }
@@ -977,7 +977,7 @@ h3 {
   margin-top: 6px;
 }
 
-.analysis-text { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 16px; line-height: 30px; margin: 0; }
+.analysis-text { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 18px; line-height: 30px; margin: 0; }
 
 .sidechat-image {
   width: 100%;
@@ -988,11 +988,11 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .sidechat-image.image-loaded { animation: none; background: transparent; min-height: unset; }
-.sidechat-image img { width: 100%; height: auto; display: block; border-radius: 22px; opacity: 0; transition: opacity 0.4s ease; }
+.sidechat-image img { width: 100%; height: auto; display: block; border-radius: 15px; opacity: 0; transition: opacity 0.4s ease; }
 .sidechat-image img.loaded { opacity: 1; }
 
 .sidechat-analysis { width: 100%; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 80px; }
@@ -1011,12 +1011,12 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .persona-card.image-loaded { animation: none; background: transparent; min-height: unset; }
 .persona-card:last-child { margin-bottom: 0; }
-.persona-card img { width: 100%; height: auto; display: block; border-radius: 22px; opacity: 0; transition: opacity 0.4s ease; }
+.persona-card img { width: 100%; height: auto; display: block; border-radius: 15px; opacity: 0; transition: opacity 0.4s ease; }
 .persona-card img.loaded { opacity: 1; }
 
 /* Modal */
@@ -1051,7 +1051,7 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .dilemma-image.image-loaded { animation: none; background: transparent; min-height: unset; }
@@ -1083,11 +1083,11 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .ideation-image-section.image-loaded { animation: none; background: transparent; min-height: unset; }
-.ideation-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; opacity: 0; transition: opacity 0.4s ease; }
+.ideation-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; opacity: 0; transition: opacity 0.4s ease; }
 .ideation-image-section img.loaded { opacity: 1; }
 
 .ideation-quote { text-align: center; margin: 60px auto; max-width: 700px; }
@@ -1105,7 +1105,7 @@ h3 {
 .mascot-exploration-section { margin-top: 80px; }
 .mascot-exploration-section h3 { margin-top: 0; }
 .mascot-image-section { margin-top: 30px; }
-.mascot-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.mascot-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 /* ================================
    FEEDBACK
@@ -1117,7 +1117,7 @@ h3 {
 .feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin: 40px 0 60px 0; }
 .feedback-grid h4 { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 18px; margin-bottom: 20px; margin-top: 0; }
 .feedback-grid ul { list-style: none; padding: 0; margin: 0; }
-.feedback-grid li { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 16px; line-height: 30px; margin-bottom: 4px; padding-left: 20px; position: relative; }
+.feedback-grid li { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 18px; line-height: 30px; margin-bottom: 4px; padding-left: 20px; position: relative; }
 .feedback-grid li:before { content: "•"; position: absolute; left: 0; color: var(--text-dark); }
 
 /* ================================
@@ -1130,7 +1130,7 @@ h3 {
 .content-section:has(.pivot-label) { margin-bottom: 0 !important; }
 
 .pivot-image-outer { margin-bottom: 80px; overflow: visible; }
-.pivot-image-outer img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.pivot-image-outer img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .pivot-overlay-container { position: relative; width: 100%; overflow: visible; }
 
@@ -1152,7 +1152,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .pivot-image-outer, .pivot-overlay-container, .content-column-outer { overflow: visible !important; }
@@ -1190,7 +1190,7 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .prototype-image.image-loaded { animation: none; background: transparent; min-height: unset; }
@@ -1208,7 +1208,7 @@ h3 {
 
 .prototype-number { font-size: 23px; margin-bottom: 16px; }
 .prototype-heading { font-family: "Xanh Mono", monospace; font-style: italic; font-weight: 400; font-size: 30px; letter-spacing: -0.05em; line-height: 1.2; margin-top: 0; margin-bottom: 16px; color: var(--text-dark); }
-.prototype-summary { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.6; margin-bottom: 16px; color: var(--text-dark); }
+.prototype-summary { font-family: 'PP Neue Montreal', sans-serif; font-weight: 400; font-size: 18px; line-height: 30px; margin-bottom: 16px; color: var(--text-dark); }
 .prototype-text p:last-child { margin-bottom: 0; }
 
 /* ================================
@@ -1217,7 +1217,7 @@ h3 {
 
 .launch-marketing-section { margin-top: 0; }
 .launch-marketing-section h3 { margin-top: 0; }
-.launch-full-img { width: 100%; height: auto; display: block; border-radius: 22px; margin-top: 10px; margin-bottom: 40px; }
+.launch-full-img { width: 100%; height: auto; display: block; border-radius: 15px; margin-top: 10px; margin-bottom: 40px; }
 
 /* ================================
    REFLECTION
@@ -1230,8 +1230,8 @@ h3 {
 .results-text-col { max-width: 100%; }
 .results-text-col p:last-child { margin-bottom: 0; }
 .results-image-col { width: 100%; position: relative; }
-.results-image-col img { width: 100%; height: auto; display: block; border-radius: 22px; }
-.results-table-img { width: 100%; height: auto; display: block; border-radius: 22px; margin-bottom: 0; }
+.results-image-col img { width: 100%; height: auto; display: block; border-radius: 15px; }
+.results-table-img { width: 100%; height: auto; display: block; border-radius: 15px; margin-bottom: 0; }
 
 .future-considerations-section { margin-top: 80px; }
 .future-considerations-section h3 { margin-top: 0; }
@@ -1246,7 +1246,7 @@ h3 {
    ================================ */
 
 .team-showcase-section { margin-top: 80px; margin-bottom: 80px; }
-.team-showcase-img { width: 100%; max-width: 1400px; height: auto; display: block; border-radius: 22px; margin: 0 auto; }
+.team-showcase-img { width: 100%; max-width: 1400px; height: auto; display: block; border-radius: 15px; margin: 0 auto; }
 
 /* ================================
    FIN SECTION

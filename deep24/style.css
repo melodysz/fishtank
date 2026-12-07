@@ -499,7 +499,7 @@ body, html {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   z-index: 2;
   background-image: url('https://raw.githubusercontent.com/melodysz/baubles/main/deep24/HERO.webp');
   background-size: cover;
@@ -514,7 +514,7 @@ body, html {
   height: 110%;
   object-fit: cover;
   object-position: center 40%;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -617,7 +617,7 @@ body, html {
 p {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 30px;
   margin-bottom: 20px;
 }
@@ -773,8 +773,8 @@ h3 {
 
 .hero-summary {
   font-family: 'PP Neue Montreal', sans-serif;
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 16px;
   color: var(--text-dark);
 }
@@ -824,7 +824,7 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .large-image-section.image-loaded {
@@ -837,7 +837,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
   object-fit: cover;
   object-position: center 45%;
   opacity: 0;
@@ -982,8 +982,8 @@ h3 {
 .results-text {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 300;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin: 0;
 }
 
@@ -1030,8 +1030,8 @@ h3 {
 .market-audit-findings li {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 10px;
 }
 
@@ -1090,8 +1090,8 @@ h3 {
 .conclusion-text {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin: 0;
 }
 
@@ -1156,7 +1156,7 @@ h3 {
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .original-interface-image-section img,
@@ -1202,15 +1202,15 @@ h3 {
 .visual-system-section h3 { margin-top: 0; }
 
 .style-guide-image-section { margin-bottom: 0; }
-.style-guide-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.style-guide-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .constraints-image-section { margin-bottom: 0; }
-.constraints-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.constraints-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .redesigning-section h3 { margin-top: 0; }
 
 .onboarding-image-section { margin-bottom: 0; }
-.onboarding-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.onboarding-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .chat-intro-grid {
   display: grid;
@@ -1223,10 +1223,10 @@ h3 {
 .chat-intro-image img { width: 100%; height: auto; display: block; }
 
 .chat-layout-image-section { margin-bottom: 0; }
-.chat-layout-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.chat-layout-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .pivot-styles-image-section { margin-bottom: 0; }
-.pivot-styles-image-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.pivot-styles-image-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .pivot-intro-section h3 { margin-top: 0; }
 
@@ -1242,7 +1242,7 @@ h3 {
 }
 
 .chat-dilemma-image { position: relative; }
-.chat-dilemma-image img:first-child { width: 100%; height: auto; display: block; border-radius: 22px; }
+.chat-dilemma-image img:first-child { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .pivot-arrow-overlap {
   position: absolute;
@@ -1265,7 +1265,7 @@ h3 {
 }
 
 .pivot-chat-buttons-section { margin-bottom: 0; }
-.pivot-chat-buttons-section img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.pivot-chat-buttons-section img { width: 100%; height: auto; display: block; border-radius: 15px; }
 
 .pivot-chat-buttons-small {
   display: flex;
@@ -1312,7 +1312,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .content-section:has(+ .original-interface-image-section) {
@@ -1631,7 +1631,7 @@ h3 {
   display: block;
   pointer-events: none;
   z-index: 3;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   transform: translateY(-65%);
 }
 

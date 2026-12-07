@@ -18,8 +18,8 @@
   --d24-gap: 150px;             /* between sections */
   --d24-pad-y: 100px;           /* inside the grey sections */
   --d24-pad-x: clamp(20px, 7.25vw, 100px);
-  --d24-r: 30px;                /* section corners (14px in tabs mode, below) */
-  --d24-r-in: 20px;             /* cards inside sections */
+  --d24-r: 15px;                /* section corners (15 = the biggest corner on the case studies, 2026-12-07) */
+  --d24-r-in: 12px;             /* cards inside sections (one step below) */
 }
 
 /* ---------- title tags: icons in Deep24 blue ---------- */
@@ -255,7 +255,7 @@
   text-transform: uppercase;
   color: var(--d24-accent-text);
 }
-.main-content .d24-tldr p { margin: 0; font-family: 'PP Neue Montreal', sans-serif; font-size: 17px; line-height: 26px; color: rgba(30, 28, 29, 0.7); }
+.main-content .d24-tldr p { margin: 0; font-family: 'PP Neue Montreal', sans-serif; font-size: 18px; line-height: 30px; color: rgba(30, 28, 29, 0.7); }
 .d24-tldr strong { color: var(--d24-ink); }
 
 .d24-patterns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -340,7 +340,7 @@
 .d24-rf-item { display: flex; flex-direction: column; gap: 12px; }
 .d24-rf-num { font-family: 'Haffer Mono', monospace; font-size: 30px; line-height: 36px; color: var(--d24-ink); }
 .main-content .d24-rf-title { margin: 0; font-family: 'PP Neue Montreal', sans-serif; font-weight: 500; font-size: 36px; line-height: 46px; color: var(--d24-ink); }
-.d24-rf-text { margin: 0; max-width: 570px; font-family: 'PP Neue Montreal', sans-serif; font-size: 16px; line-height: 26px; color: var(--d24-ink); }
+.d24-rf-text { margin: 0; max-width: 570px; font-family: 'PP Neue Montreal', sans-serif; font-size: 18px; line-height: 30px; color: var(--d24-ink); }
 
 /* ---------- rise in on scroll (main.js adds .is-in) ---------- */
 .d24-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -348,7 +348,7 @@
 @media (prefers-reduced-motion: reduce) { .d24-reveal { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- tabs mode: corners echo the window frame (as on Creatify) ---------- */
-html.nav-tabs { --d24-r: var(--frame-radius, 14px); --d24-r-in: calc(var(--frame-radius, 14px) - 2px); }
+html.nav-tabs { --d24-r: 15px; --d24-r-in: 12px; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1100px) {

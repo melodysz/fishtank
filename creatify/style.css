@@ -528,7 +528,7 @@ a[href], button, [role="button"], .interactable {
   display: block;
   object-fit: cover;
   object-position: top center;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   background-color: var(--bg-cream);
   opacity: 0;
   transform: translateY(20px);
@@ -956,8 +956,8 @@ box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25), inset 0 0.5px 0 rgba(255, 255, 255,
 }
 
 :root {
-  --cf-body-size: 17px;           /* all body text: section paragraphs, overview, cards */
-  --cf-body-line: 28px;
+  --cf-body-size: 18px;           /* all body text: section paragraphs, overview, cards */
+  --cf-body-line: 30px;
   --cf-space: 150px;              /* space between sections (Figma: 150) */
   --cf-card-gap: var(--cf-space); /* every section is the same 150px from the next */
   --cf-card-pad: 110px;           /* inner top/bottom padding of the grey boxes */
@@ -1040,7 +1040,7 @@ body.nav-over-dark .bubble-dot {
   position: absolute;
   inset: 15px 15px 16px;
   border: 1px solid #6F68FF;
-  border-radius: 25px;
+  border-radius: 15px;
   pointer-events: none;
   z-index: 2;
   will-change: opacity;
@@ -1106,8 +1106,8 @@ body.hero-covered .hero-section { visibility: hidden; }
 }
 
 .cf-summary-text {
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 18px;
+  line-height: 30px;
 }
 
 .cf-tags {
@@ -1149,7 +1149,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   width: calc(100% - var(--cf-gutter) * 2);
   max-width: 1380px;
   margin: 0 auto var(--cf-card-gap);
-  border-radius: 30px;
+  border-radius: 15px;
   /* white sections: no box, so no top/bottom padding; the 150px gap alone spaces them */
   /* side padding inside each section (also used by the grey panels + research cards that
      reach the section's edges); was 24–130px */
@@ -1284,7 +1284,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   text-align: center;
   background: #F1EFFB;
   border: 1.5px dashed #B8A8FF;
-  border-radius: 20px;
+  border-radius: 15px;
   width: 100%;
 }
 
@@ -1308,7 +1308,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 20px;
+  border-radius: 15px;
 }
 
 /* ---------- the problem: old Agent screenshot with pop-up labels ---------- */
@@ -1329,7 +1329,7 @@ body.hero-covered .hero-section { visibility: hidden; }
 .ps-frame {
   position: absolute;
   inset: 0;
-  border-radius: 20px;
+  border-radius: 15px;
   overflow: hidden;
   background: #0D0D0D;
 }
@@ -1598,7 +1598,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   flex-direction: column;
   gap: 12px;
   padding: 28px;
-  border-radius: 20px;
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -1665,7 +1665,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   align-items: center;
   gap: 18px;
   padding: 64px clamp(24px, 8vw, 120px);
-  border-radius: 30px;
+  border-radius: 15px;
   background: var(--cf-card);
   text-align: center;
 }
@@ -1862,7 +1862,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   flex-direction: column;
   gap: 14px;
   padding: 32px;
-  border-radius: 20px;
+  border-radius: 15px;
   background: var(--cf-card);
 }
 
@@ -1943,7 +1943,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   align-items: center;
   gap: 56px;
   padding: 56px 64px;
-  border-radius: 30px;
+  border-radius: 15px;
   background: var(--cf-ink);
   color: #fff;
 }
@@ -1977,7 +1977,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   padding: 84px 80px 84px var(--ov-pl);
   display: flex;
   align-items: center;
-  border-radius: 30px;
+  border-radius: 15px;
   background: var(--cf-card);
   overflow: visible;           /* the laptop runs past the card's right edge */
   scroll-margin-top: 20px;
@@ -2019,8 +2019,8 @@ body.hero-covered .hero-section { visibility: hidden; }
 .cf-overview-text p {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
+  font-size: 18px;
+  line-height: 30px;
 }
 .cf-overview-text p + p { margin-top: 0; }   /* (the column's 20px gap spaces them) */
 
@@ -2111,7 +2111,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   align-items: center;
   gap: 56px;
   padding: 44px;
-  border-radius: 30px;
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -2128,7 +2128,7 @@ body.hero-covered .hero-section { visibility: hidden; }
 /* ---------- beyond agent cards ---------- */
 
 .cf-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.cf-minis .cf-ph, .cf-card--tight > .cf-ph { padding: 12px; border-radius: 16px; }
+.cf-minis .cf-ph, .cf-card--tight > .cf-ph { padding: 12px; border-radius: 15px; }
 .cf-minis .cf-ph-desc { font-size: 12px; line-height: 17px; }
 
 /* ---------- reflection ---------- */
@@ -2602,7 +2602,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   aspect-ratio: 1240 / 720;       /* Figma: 746 tall, a little shorter here */
   position: relative;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: 15px;
   background: var(--cf-card);
   container-type: inline-size;
 }
@@ -2802,7 +2802,7 @@ body.hero-covered .hero-section { visibility: hidden; }
 @media (max-width: 700px) {
   .hl-title { font-size: 30px; }
   .hl-track { gap: 14px; }
-  .hl-card { border-radius: 20px; }
+  .hl-card { border-radius: 15px; }
   .hl-dots { bottom: 14px; padding: 12px; }
 }
 
@@ -2869,7 +2869,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   position: relative;
   flex: 0 0 var(--rs-tab);
   min-width: 0;
-  border-radius: 23px;
+  border-radius: 15px;
   overflow: hidden;
   color: var(--cf-ink);
   transition: flex-basis var(--rs-dur) var(--rs-ease);
@@ -2990,7 +2990,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   display: flex;
   flex-direction: column;
   padding: 36px 33px 27px;
-  border-radius: 18px;
+  border-radius: 15px;
   background: #fff;
   font-family: 'DM Sans', sans-serif;
   color: var(--cf-ink);
@@ -3160,7 +3160,7 @@ body.hero-covered .hero-section { visibility: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 30px;
+  border-radius: 15px;
   background: #F5F5F7;
 }
 /* tabs mode: the tab bar covers the top of the screen, so the card starts that much lower,
@@ -3271,7 +3271,7 @@ html.nav-tabs .sk-card { top: calc(var(--frame-top) + var(--cf-gutter) - var(--f
   text-transform: uppercase;
   color: var(--cf-accent);
 }
-.rs-glance p { margin: 0; font-size: 17px; line-height: 26px; color: rgba(30, 28, 29, 0.7); }
+.rs-glance p { margin: 0; font-size: 18px; line-height: 30px; color: rgba(30, 28, 29, 0.7); }
 .rs-glance strong { font-weight: 700; color: var(--cf-ink); }
 @media (max-width: 800px) { .rs-glance { grid-template-columns: 1fr; gap: 20px; } }
 
@@ -3284,7 +3284,7 @@ html.nav-tabs .sk-card { top: calc(var(--frame-top) + var(--cf-gutter) - var(--f
 .sk-panel {
   margin-inline: calc(-1 * var(--cf-pad-x));
   padding: 100px var(--cf-pad-x);
-  border-radius: 30px;
+  border-radius: 15px;
   background: #F5F5F7;
   display: flex;
   flex-direction: column;
@@ -3384,9 +3384,9 @@ html.nav-tabs .sk-card { top: calc(var(--frame-top) + var(--cf-gutter) - var(--f
 .sk-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .sk-feature { padding-top: 16px; border-top: 1px solid #DBDBE0; }
 .sk-feature-text { display: flex; flex-direction: column; gap: 6px; }
-.sk-feature p { font-size: 17px; line-height: 26px; }
+.sk-feature p { font-size: 18px; line-height: 30px; }
 
-.sk-callout { display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 20px; background: #F0EDFF; }
+.sk-callout { display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 15px; background: #F0EDFF; }
 .sk-callout p { max-width: none; line-height: 28px; }   /* (was 820) */
 
 .sk-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 12px; }
@@ -3570,7 +3570,7 @@ strong.cf-hl {
 .cf-bigstat--box {
   align-self: center;
   padding: 40px;
-  border-radius: 20px;
+  border-radius: 15px;
   background: #fff;
 }
 .cf-bigstat--box .cf-bigstat-num { color: var(--cf-ink); letter-spacing: -0.04em; white-space: nowrap; }   /* (−0.04em: matches Figma's 197px-wide "1 in 3"; at 0 it came out 221) */
@@ -3588,7 +3588,7 @@ strong.cf-hl {
   color: var(--cf-ink);
 }
 /* the TL;DR sits in a white rounded box */
-#research .rs-glance { background: #fff; border-radius: 30px; padding: 80px 100px; gap: 40px; }
+#research .rs-glance { background: #fff; border-radius: 15px; padding: 80px 100px; gap: 40px; }
 #research .rs-glance-item { padding-top: 0; border-top: 0; }
 @media (max-width: 900px) {
   #research .rs-glance { padding: 40px 32px; }
@@ -3645,7 +3645,7 @@ strong.cf-hl {
 .ps-stage--plain .ps-dim { display: none; }
 .ps-stage--plain .ps-pill::after { display: none; }
 .ps-stage--plain .ps-pill { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.ps-stage--plain:not(.is-list) .ps-frame { border-radius: 20px; }
+.ps-stage--plain:not(.is-list) .ps-frame { border-radius: 15px; }
 
 /* ================================
    04 · LOOK & FEEL — Apple-style explorer (look-feel.js)
@@ -3849,7 +3849,7 @@ strong.cf-hl {
 /* (.sk-h--big was 50px: now the same 40px as .sk-h, like every section header) */
 
 /* the chip + dropdown box (ink at 5%) */
-.sk-box { display: flex; flex-direction: column; gap: 64px; padding: 80px; border-radius: 30px; background: rgba(0, 0, 0, 0.05); }
+.sk-box { display: flex; flex-direction: column; gap: 64px; padding: 80px; border-radius: 15px; background: rgba(0, 0, 0, 0.05); }
 /* its two recordings run past the box, out to the page's margins (Figma: 1388 of 1470) */
 .sk-wide {
   --skw: min(calc(100vw - 82px), 1388px);
@@ -3883,7 +3883,7 @@ strong.cf-hl {
 .sk-lookback .sk-lookback-box {
   margin-inline: calc(-1 * var(--cf-pad-x));
   padding: 100px clamp(24px, 7vw, 98px);
-  border-radius: 30px;
+  border-radius: 15px;
   background: var(--cf-card);
   display: flex; flex-direction: column; gap: 24px;
 }
@@ -3899,13 +3899,13 @@ strong.cf-hl {
 .sk-turn-q { font-size: 40px; line-height: 45px; letter-spacing: -0.04em; }
 
 /* white cards on the grey band */
-.sk-card-white { padding: 80px; border-radius: 20px; background: #fff; }
+.sk-card-white { padding: 80px; border-radius: 15px; background: #fff; }
 .sk-modal { display: grid; grid-template-columns: minmax(0, 316fr) minmax(0, 752fr); gap: 40px; align-items: center; }
 .sk-callout2 { display: flex; flex-direction: column; gap: 20px; padding: 80px 100px; }   /* (title → text: 20, Figma) */
 .sk-callout2 .sk-body p { line-height: 28px; }
 
 /* Evolution of the Skill card */
-.sk-evo-box { display: flex; flex-direction: column; gap: 24px; padding: 80px 100px; border-radius: 20px; background: rgba(30, 28, 29, 0.05); }
+.sk-evo-box { display: flex; flex-direction: column; gap: 24px; padding: 80px 100px; border-radius: 15px; background: rgba(30, 28, 29, 0.05); }
 .sk-evo-title { text-align: center; }
 .sk-evo-box .sk-evo-row { align-items: start; position: relative; }
 .sk-evo-box .sk-evo-card { align-items: flex-start; }
@@ -3940,7 +3940,7 @@ strong.cf-hl {
    12  small media + cards (~a third of the content width or less)
    10  media nested inside a card (one step below the card around it)
    ================================ */
-:root { --r-xl: 30px; --r-lg: 20px; --r-md: 15px; --r-sm: 12px; --r-xs: 10px; }
+:root { --r-xl: 15px; --r-lg: 15px; --r-md: 15px; --r-sm: 12px; --r-xs: 10px; }
 
 /* 30 */
 .sk-card-white, .sk-evo-box { border-radius: var(--r-xl); }
@@ -4028,7 +4028,7 @@ strong.cf-hl {
 .rf-item { display: flex; flex-direction: column; gap: 14px; }
 .rf-num { font-family: 'Haffer Mono', monospace; font-weight: 400; font-size: 30px; line-height: 36px; color: var(--cf-ink); }   /* (Figma: Haffer Mono 30, ink) */
 .rf-title { margin: 0; font-family: 'PP Neue Montreal', sans-serif; font-weight: 500; font-size: 36px; line-height: 46px; color: var(--cf-ink); }
-.rf-text { margin: 0; font-size: 16px; line-height: 26px; color: var(--cf-ink); }
+.rf-text { margin: 0; font-size: 18px; line-height: 30px; color: var(--cf-ink); }
 .rf-text strong { font-weight: 700; }
 @media (max-width: 800px) {
   .rf-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -4380,10 +4380,10 @@ html.nav-tabs .hero-section .ah-dots { top: calc(-1 * var(--hero-pad)); }
    30px / 20px. (Pills stay fully round.) */
 html.nav-tabs :is(.cf-section, .cf-hmw, .cf-impact, .cf-overview, .cf-identity, .hl-card,
   .sk-card, .sk-panel, #research .rs-glance, .sk-box, .sk-lookback .sk-lookback-box,
-  .hero-border, .rs-card) { border-radius: var(--frame-radius); }
+  .hero-border, .rs-card) { border-radius: 15px; }   /* (2026-12-07: 15 is the biggest corner on the case studies; was the frame's 14) */
 html.nav-tabs :is(.cf-ph, .cf-media, .ps-frame, .cf-card, .cf-flows, .sk-callout,
   .sk-card-white, .sk-evo-box, #problemShot .ps-frame) { border-radius: calc(var(--frame-radius) - 4px); }
-html.nav-tabs .hero-image { border-radius: 0 0 var(--frame-radius) var(--frame-radius); }
+html.nav-tabs .hero-image { border-radius: 0 0 15px 15px; }
 
 /* the Problem wheel's visuals switch (draft), above the classic / tabs switch */
 .wheel-toggle {

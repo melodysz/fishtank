@@ -64,8 +64,8 @@
 .cf-summary .cf-summary-text {   /* (beats the body-text rule below) */
   margin: 0;
   font-family: 'PP Neue Montreal', sans-serif;
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 18px;
+  line-height: 30px;
   color: var(--cf-ink);
 }
 

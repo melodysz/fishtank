@@ -514,7 +514,7 @@ a[href], button, [role="button"], .interactable {
   display: block;
   object-fit: cover;
   object-position: top center;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 15px 15px;
   background-color: var(--bg-cream);
   opacity: 0;
   transform: translateY(20px);
@@ -639,7 +639,7 @@ a[href], button, [role="button"], .interactable {
 p {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 30px;
   margin-bottom: 20px;
 }
@@ -802,8 +802,8 @@ h3 {
 
 .hero-summary {
   font-family: 'PP Neue Montreal', sans-serif;
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 16px;
   color: var(--text-dark);
 }
@@ -845,7 +845,7 @@ h3 {
 .large-image-section {
   margin: 80px 0;
   min-height: 600px;
-  border-radius: 22px;
+  border-radius: 15px;
   background: linear-gradient(90deg, #f0ebe8 25%, #e8e0dc 50%, #f0ebe8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
@@ -861,7 +861,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
   object-fit: cover;
   object-position: center 45%;
   opacity: 0;
@@ -1006,8 +1006,8 @@ h3 {
 .results-text {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin: 0;
 }
 
@@ -1061,8 +1061,8 @@ h3 {
 .conclusion-text {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin: 0;
 }
 
@@ -1119,7 +1119,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .audit-bullet-list {
@@ -1131,8 +1131,8 @@ h3 {
 .audit-bullet-list li {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 16px;
   padding-left: 4px;
 }
@@ -1176,7 +1176,7 @@ h3 {
 .finding-card {
   background: #EBE7DB;
   border: 0.5px solid rgba(100, 64, 62, 0.2);
-  border-radius: 16px;
+  border-radius: 15px;
   padding: 32px 20px;
   min-height: 160px;
   display: flex;
@@ -1256,7 +1256,7 @@ h3 {
 .hardware-software-image img {
   width: 100%;
   height: auto;
-  border-radius: 22px;
+  border-radius: 15px;
   display: block;
 }
 
@@ -1276,7 +1276,7 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 15px;
 }
 
 .feedback-section {
@@ -1302,7 +1302,7 @@ h3 {
 
 .final-prototype-backdrop {
   background: #EBE7DB;
-  border-radius: 30px;
+  border-radius: 15px;
   margin: 0 40px 80px 40px;
   overflow: hidden;
 }
@@ -1386,8 +1386,8 @@ h3 {
 .prototype-summary {
   font-family: 'PP Neue Montreal', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 30px;
   margin-bottom: 16px;
   color: var(--text-dark);
 }
