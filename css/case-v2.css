@@ -182,15 +182,16 @@
   color: var(--cf-ink);
 }
 
-/* Knouri + Pent Up's section headings ("The problem", "Our market audit"…): Creatify's title
-   style (DM Sans SemiBold 40/45, like .sk-h / .cf-versions-title), its 24px gap to the text */
+/* Knouri + Pent Up's section headings ("The problem", "Our market audit"…): Settlyfe's heading
+   style (Poppins Regular 40/55, −0.05em; Melody 2026-12-08, was DM Sans SemiBold 40/45),
+   its 24px gap to the text */
 .main-content .content-section h3:not([class]) {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 40px;
-  line-height: 45px;
-  letter-spacing: -0.04em;
+  line-height: 1.375;
+  letter-spacing: -0.05em;
   text-transform: none;
   color: var(--cf-ink);
   margin-bottom: 24px;
@@ -403,3 +404,34 @@
 /* ---------- stamps (overview "contribution" cards on every page) ---------- */
 /* wider in the new text column: keep their text further from the edges */
 .stamp-content { padding: 22px 15%; }
+
+/* ---------- Pent Up + Knouri spacing = Settlyfe's (Melody, 2026-12-08: "Settlyfe's case study has
+   better spacing") ----------
+   • sides: the content starts 80 in from the section edge (was a centred 1090 column), reading
+     text stops at 820, pictures use the full width;
+   • inside a section: the label → its content 20 (was 28), blocks 64 apart (were 56–120),
+     paragraphs 20 apart; nothing adds extra space after the last block;
+   • a section that starts with a numbered label sits 150 below whatever comes before it; a part
+     that only continues the section (after a full-width picture, "Our feedback"…) sits 64 below.
+   Phones: blocks 48 apart. (Only pages with .content-section, i.e. Pent Up + Knouri.) */
+:root { --cf-section-pad: clamp(20px, 5.8vw, 80px); --cf-text-max: 100vw; }
+.main-content .content-section,
+.main-content .content-section.overview-section { padding-top: 64px; margin-bottom: 0 !important; }
+.main-content .content-section:has(.section-eyebrow) { padding-top: 150px !important; }   /* a new numbered section (!: beats Pent Up's old "overview 20px !important") */
+.main-content .content-column > :first-child h3:not([class]):first-child { margin-top: 0; }   /* ("Our final prototype" had 48 more above it) */
+.main-content .content-column > * { margin-top: 0; margin-bottom: 0; }
+.main-content .content-column > * + * { margin-top: 64px; }
+.main-content .content-column > p + p { margin-top: 20px; }
+.main-content .content-column > .section-eyebrow + * { margin-top: 20px; }
+.main-content .content-column > :last-child > :last-child,
+.main-content .content-column > :last-child > :last-child > :last-child { margin-bottom: 0; }
+.main-content .content-column > p,
+.main-content .content-column > [class$="-section"] > p { max-width: 820px; }
+.main-content .content-section + :is(.ideation-image-section, .final-prototype-backdrop) { margin-top: 64px; margin-bottom: 0; }
+.main-content .large-image-section { margin-bottom: 0; }
+.main-content .content-section h3:not([class]) { margin-bottom: 20px; }
+@media (max-width: 700px) {
+  .main-content .content-column > * + * { margin-top: 48px; }
+  .main-content .content-column > p + p,
+  .main-content .content-column > .section-eyebrow + * { margin-top: 20px; }
+}

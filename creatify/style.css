@@ -4642,3 +4642,25 @@ html :is(.rs-chart, .rs-themes) { border-radius: var(--r-xs) !important; }
 .cf-h2, .cf-head--v2 .cf-h2, .pb-intro .cf-h2 { max-width: 1000px; }
 .pb-three { max-width: 1000px; margin: 56px 0 0; }
 .cf-overview { --ov-pl: clamp(20px, 5vw, 72px); }   /* (= the sections' --cf-pad-x) */
+
+/* ---------- headings = Settlyfe's (Melody, 2026-12-08) ----------
+   Section headings: Poppins Regular, line height 55 at 40px (1.375), −0.05em (was Medium, 40–48).
+   The highlights title matches Settlyfe's: Poppins Medium 40/40. Big one-off display titles
+   (Skills intro, "Revamping Agent.") and card titles keep their own looks.
+   (html body: outranks the per-section header rules above) */
+html body :is(.cf-h2, .cf-head--v2 .cf-h2, .pb-intro .cf-h2, .pb-three, .cf-versions-title, .ps-deep-title,
+  .rs-subhead, .rs-title, .sk-h, .sk-title) { font-family: 'Poppins', sans-serif; font-weight: 400; line-height: 1.375; letter-spacing: -0.05em; }
+html body .hl-title { line-height: 1; }
+
+/* ---------- spacing = Settlyfe's (Melody, 2026-12-08: "Settlyfe's case study has better spacing") ----------
+   groups 64 apart (was 35), things inside a group 20 (was 24), grey boxes 84 top/bottom (was 100–110),
+   80 at the sides (was 72; the overview text keeps that same left edge). Phones: 48 / 20 / 56 / 20,
+   as on Settlyfe. Sections stay 150 apart. */
+:root { --cf-group-gap: 64px; --cf-item-gap: 20px; --cf-card-pad: 84px; }
+.cf-section { --cf-pad-x: clamp(20px, 5.8vw, 80px); }
+.cf-overview { --ov-pl: clamp(20px, 5.8vw, 80px); }
+#research.cf-section { padding-top: var(--cf-card-pad); padding-bottom: var(--cf-card-pad); }
+@media (max-width: 700px) {
+  :root { --cf-group-gap: 48px; --cf-card-pad: 56px; }
+  .cf-section { --cf-pad-x: 20px; }
+}

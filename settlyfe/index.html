@@ -41,7 +41,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
   
 
-  <link rel="stylesheet" href="../creatify/style.css?v=navy-bg-329">
+  <link rel="stylesheet" href="../creatify/style.css?v=navy-bg-331">
   <link rel="stylesheet" href="../css/nav-tabs.css?v=37">
   <link rel="stylesheet" href="../css/case-fin.css?v=3">
   <link rel="stylesheet" href="../css/page-wipe.css?v=12">
@@ -51,7 +51,7 @@
   <link rel="icon" type="image/x-icon" href="https://melodysz.github.io/baubles/favicon.ico">
   <link rel="stylesheet" href="../css/companion-blend.css?v=5">
   <!-- this page's own pieces, on top of Creatify's shared case-study styles -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <!-- PostHog analytics (official snippet; skipped on localhost so local previews aren't counted) -->
   <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -170,7 +170,16 @@
 
 <!-- Hero: the compass artwork from Figma ("HERO", 2662:25334), exported as one image for now -->
 <section class="hero-section st-hero">
-  <img class="st-hero-img" src="images/hero-compass@2x.png" width="2940" height="1316" alt="Settlyfe's compass mascot Setty smiling inside a glowing blue dial, with the line “I’ll point you in the right direction.” above it" draggable="false">
+  <!-- the hero in its Figma layers (HERO 2662:25334, shown from y 60), so they can animate in
+       one by one: settlyfe.js "HERO INTRO". Stage = 1470 × 658, scaled to fit (--hs). -->
+  <div class="st-hero-stage" role="img" aria-label="Settlyfe's compass mascot Setty smiling inside a glowing blue dial, with the line “I’ll point you in the right direction.” above it">
+    <span class="st-hc st-hc--big"></span>
+    <span class="st-hc st-hc--inner"></span>
+    <p class="st-hero-line st-pop">I’ll point you in the right direction.</p>
+    <img class="st-hero-stars st-pop" src="images/hero/constellation.svg" width="1110" height="352" alt="" draggable="false">
+    <span class="st-hero-needle st-pop"></span>
+    <img class="st-hero-setty st-pop" src="images/hero/setty-star.svg" width="230" height="230" alt="" draggable="false">
+  </div>
 </section>
 
 <main class="main-content">
@@ -705,9 +714,9 @@
 <script src="../js/sparkle-cursor.js?v=4"></script>
 <script src="../js/page-wipe.js?v=32"></script>
 <script src="../js/nav-tabs.js?v=32"></script>
-<script src="main.js?v=1"></script>
+<script src="main.js?v=2"></script>
 <script src="../creatify/lightbox.js?v=3"></script>
-<script src="settlyfe.js?v=2"></script>
+<script src="settlyfe.js?v=4"></script>
 <script src="../js/fin-letters.js?v=2"></script>
   <script src="../js/companion-blend.js?v=5"></script>
 </body>

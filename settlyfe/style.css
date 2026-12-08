@@ -41,16 +41,48 @@
   background: #F3F3F3;
   overflow: hidden;
 }
-.st-hero-img {
+/* the stage: Figma's hero at 1:1 (1470 × 658), shrunk as one piece to fit the hero and sat on
+   its bottom edge (--hs from settlyfe.js = the old picture's "contain" fit) */
+.st-hero-stage {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  left: 50%;
+  bottom: 0;
+  width: 1470px;
+  height: 658px;
+  overflow: hidden;
+  transform: translateX(-50%) scale(var(--hs, 1));
+  transform-origin: 50% 100%;
+  background: radial-gradient(736px 662.5px at 50% 100%, #fff 0%, #F3F3F3 100%);   /* (Figma HERO fill) */
   user-select: none;
   -webkit-user-select: none;
+  pointer-events: none;
+}
+.st-hero-stage > * { position: absolute; margin: 0; }
+/* the two glowing circles (Figma Ellipse 1326 / 1327). --fan = how far round each one has
+   unfolded, in degrees, sweeping clockwise from 9 o'clock (0 = hidden, 200 = all of it);
+   the last 10° of the sweep fade, so the fan's edge is soft */
+.st-hc {
+  left: 50%;
+  border-radius: 50%;
+  --fan: 0;
+  -webkit-mask: conic-gradient(from 270deg, #000 calc((var(--fan) - 10) * 1deg), transparent calc(var(--fan) * 1deg));
+  mask: conic-gradient(from 270deg, #000 calc((var(--fan) - 10) * 1deg), transparent calc(var(--fan) * 1deg));
+}
+.st-hc--big { top: 133px; width: 1067px; height: 1067px; margin-left: -533.5px;
+  background: radial-gradient(closest-side, #6595F7 0%, #AEB2FF 33.17%, #D6EDFF 82.21%, #F2E9F5 100%); }
+.st-hc--inner { top: 280px; width: 772px; height: 772px; margin-left: -385.5px;
+  background: radial-gradient(closest-side, #003BA2 0.96%, #156AFE 31.73%, #A1C8FF 61.54%, #8FCEFF 100%); }
+.st-hc.is-open { -webkit-mask: none; mask: none; }
+.st-hero-line { left: 50%; top: 77.5px; translate: -50% -50%; font-size: 20px; line-height: normal; white-space: nowrap; color: #000; }
+.st-hero-stars { left: 239.5px; top: 153px; width: 1110px; height: 352px; }
+.st-hero-needle { left: 761.33px; top: 382.6px; width: 10.343px; height: 442px; rotate: 31.55deg; background: #fff; }
+.st-hero-setty { left: 620.3px; top: 174.8px; width: 229.95px; height: 229.95px; }
+/* waiting for the intro (settlyfe.js brings them in) */
+.st-pop { opacity: 0; }
+/* no animation wanted (or no script): everything simply there */
+@media (prefers-reduced-motion: reduce) {
+  .st-hc { -webkit-mask: none; mask: none; }
+  .st-pop { opacity: 1; }
 }
 
 /* ---------- section shell ---------- */

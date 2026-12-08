@@ -386,3 +386,23 @@ html.nav-tabs { --d24-r: 15px; --d24-r-in: 12px; }
   .d24-ov-text { font-size: 16px; line-height: 26px; }   /* (phones: a step down) */
   .d24-bigstat { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+
+/* ---------- headings = Settlyfe's (Melody, 2026-12-08; were DM Sans SemiBold 40/45) ---------- */
+html body :is(.d24-h2, .main-content .d24-h3) { font-family: 'Poppins', sans-serif; font-weight: 400; line-height: 1.375; letter-spacing: -0.05em; }
+html body .d24-hl-title { font-family: 'Poppins', sans-serif; font-weight: 500; line-height: 1; letter-spacing: -0.05em; }   /* (= Settlyfe's highlights title) */
+
+/* ---------- spacing = Settlyfe's (Melody, 2026-12-08: "Settlyfe's case study has better spacing") ----------
+   grey sections 84 top/bottom + 80 at the sides (were 100 / 100), the content starting on that
+   left edge (was a centred 1180 column); blocks 64 apart (were 28, or 96 before a sub-topic);
+   heading → text 20 (was 24); the big question 64 top/bottom (was 80). Phones: 56 / 20 / 48. */
+:root { --d24-pad-y: 84px; --d24-pad-x: clamp(20px, 5.8vw, 80px); }
+.d24-inner { max-width: none; margin: 0; gap: 64px; }
+.d24-inner > .d24-head--sub,
+.d24-inner > .d24-block { margin-top: 0; }
+.d24-head, .d24-head--sub { gap: 20px; }
+.d24-hmw { padding: 64px var(--d24-pad-x); }
+@media (max-width: 700px) {
+  :root { --d24-pad-y: 56px; --d24-pad-x: 20px; }
+  .d24-inner { gap: 48px; }
+  .d24-hmw { padding: 56px 24px; }
+}

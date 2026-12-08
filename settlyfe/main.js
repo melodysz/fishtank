@@ -542,19 +542,22 @@ navWrap.addEventListener('mouseleave', (e) => {
 // ===================================
 
 const navItems = document.querySelectorAll('.nav-item');
+// (Settlyfe: the sections come from the side nav's own links, so every one of them works;
+// this used to be Creatify's hard-coded list, which left out problem, structure and setty)
+const NAV_SECTIONS = [...document.querySelectorAll('.sidebar-nav .nav-link')].map((a) => a.getAttribute('href').slice(1));
 
 function updateActiveNav() {
   // A section counts as "current" once its top passes 40% down the screen.
   // (Measured on screen: offsetTop was relative to .main-content, not the page,
   // so it ran a hero's height ahead and highlighted the next section early.)
   const line = window.innerHeight * 0.4;
-  const mainSections = ['overview', 'research', 'design', 'agent', 'reflection'];
+  const mainSections = NAV_SECTIONS;
   let currentSection = '';
 
   // Where each section starts for highlighting. Section 03 starts at the Skills intro
   // (the full-screen "Designing (and redesigning) Skills." beat), but clicking 03 still
   // goes to #design itself, skipping the intro — it's a cosmetic lead-in.
-  const highlightFrom = { design: 'skillsIntro', agent: 'agentIntro' };   // (04 likewise starts at the Agent intro)
+  const highlightFrom = {};   // (Creatify's intro lead-ins; Settlyfe has none)
   mainSections.forEach(sectionId => {
     const section = document.getElementById(highlightFrom[sectionId]) || document.getElementById(sectionId);
     if (section && section.getBoundingClientRect().top <= line) {
@@ -579,7 +582,7 @@ document.querySelectorAll('.sidebar-nav a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const href = this.getAttribute('href');
     const targetId = href.substring(1);
-    const validSections = ['overview', 'research', 'design', 'agent', 'reflection'];
+    const validSections = NAV_SECTIONS;
     if (!validSections.includes(targetId)) return;
     const target = document.getElementById(targetId);
     if (!target) return;
