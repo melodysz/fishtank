@@ -294,14 +294,13 @@
       // finish curving. Always shaped at the bar's full height: while the bar shrinks over the
       // hero, placeBand just slides it up. (Reshaping blurred glass means the browser redoes
       // the blur from scratch, and doing that every frame made scrolling out of the hero choppy.)
+      // The band runs the full width (over the tops of the two sides too), and the sides start
+      // right where it ends, following it as it slides (placeSides). (They used to run from the
+      // very top of the screen, behind the band: the sides' extra blur area then took in the
+      // band's own tinted glass, so they came out lighter than the band where they met it.)
       const t = frameDims.ft, tb = t + r;
       placePiece(top, 0, 0, W, tb + PAD,
-        `path("M${sd} 0H${W - sd}V${tb}A${r} ${r} 0 0 0 ${W - sd - r} ${t}H${sd + r}A${r} ${r} 0 0 0 ${sd} ${tb}Z")`);
-      // the two sides, from the very top of the screen down to the bottom corners (so the
-      // band can slide up between them without leaving a gap)
-      const sh = Math.max(0, H - (sd + r));
-      placePiece(left, 0, 0, sd + PAD, sh, `inset(0 ${PAD}px 0 0)`);
-      placePiece(right, W - sd - PAD, 0, sd + PAD, sh, `inset(0 0 0 ${PAD}px)`);
+        `path("M0 0H${W}V${tb}H${W - sd}A${r} ${r} 0 0 0 ${W - sd - r} ${t}H${sd + r}A${r} ${r} 0 0 0 ${sd} ${tb}H0Z")`);
       placeBand();
     }
     // bottom: the thin bottom edge plus the hole's bottom corners (its box starts PAD higher)
@@ -335,7 +334,19 @@
     if (!frame || !root.classList.contains('nav-tabs')) return;
     if (root.classList.contains('win-inset')) return shapeFrame();
     frameDims ??= measureFrame();
-    framePieces[0].style.transform = barH == null ? '' : `translateY(${barH - frameDims.ft}px)`;
+    // (whole pixels: the band's bottom edge and the sides' top edge then meet exactly, with no
+    // faint line where their soft half-pixel edges would overlap mid-animation)
+    framePieces[0].style.transform = barH == null ? '' : `translateY(${Math.round(barH - frameDims.ft)}px)`;
+    placeSides();
+  }
+  // the two sides: from the band's live bottom edge down to the hole's bottom corners (only
+  // these two thin strips are re-placed while the band slides, not the big band itself)
+  function placeSides() {
+    const { W, H, sd, r, ft } = frameDims, PAD = 40;
+    const y = ft + r + (barH == null ? 0 : Math.round(barH - ft));   // = the band's (rounded) bottom
+    const sh = Math.max(0, H - (sd + r) - y);
+    placePiece(framePieces[2], 0, y, sd + PAD, sh, `inset(0 ${PAD}px 0 0)`);
+    placePiece(framePieces[3], W - sd - PAD, y, sd + PAD, sh, `inset(0 0 0 ${PAD}px)`);
   }
 
   // ---------- compact bar over the hero (CSS: html.nav-compact, .tb-dots) ----------
