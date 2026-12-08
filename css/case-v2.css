@@ -435,3 +435,10 @@
   .main-content .content-column > p + p,
   .main-content .content-column > .section-eyebrow + * { margin-top: 20px; }
 }
+
+/* Pent Up + Knouri overview: the details column (role, time, team…) stacks under the text on
+   narrow screens; it was always beside it at 280px and ran off the right edge on phones */
+@media (max-width: 768px) {
+  .main-content .overview-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .main-content .overview-main { max-width: none; }
+}
