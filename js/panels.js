@@ -21,6 +21,34 @@
   let busy = false;
   let navColorBefore = null;
 
+  // The panels' pictures (who: ~2 MB photo; play: ~40 thumbnails, ~2.9 MB) wait
+  // until they could be needed, instead of downloading with the homepage. The
+  // panels sit invisibly over the page, so the browser counted them as "on
+  // screen" and fetched them first, and the intro ("feeding the fish...") waited
+  // for all of it. They start loading as soon as the homepage has finished
+  // loading (so opening a panel is still instant), when you point at / tap the
+  // who or play link, or when a panel opens: whichever comes first.
+  const warmed = {};
+  function warm(name) {
+    if (warmed[name] || !panels[name]) return;
+    warmed[name] = true;
+    panels[name].querySelectorAll('img[data-src]').forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  }
+  const warmAll = () => Object.keys(panels).forEach(warm);
+  function warmAfterLoad() {
+    // a moment after the page has loaded, while the browser is idle
+    setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(warmAll, { timeout: 2000 }) : warmAll()), 1500);
+  }
+  if (document.readyState === 'complete') warmAfterLoad();
+  else window.addEventListener('load', warmAfterLoad);
+  ['pointerover', 'focusin', 'touchstart'].forEach((type) => document.addEventListener(type, (e) => {
+    const link = e.target.closest && e.target.closest('.nav-swap[data-default="who"], .nav-swap[data-default="play"]');
+    if (link) warm(link.dataset.default);
+  }, { passive: true }));
+
   // Splash rises (with its label), `midway` runs while the screen is covered,
   // then the splash carries on up and away.
   function wipe(label, midway) {
@@ -53,6 +81,7 @@
 
   // Switch which panel is showing (instantly — the splash hides the swap).
   function show(name) {
+    if (name) warm(name);
     if (open === 'play' && name !== 'play') playPanel.closeLightbox();
     Object.entries(panels).forEach(([k, el]) => {
       el.classList.toggle('is-open', k === name);
@@ -77,6 +106,7 @@
 
   function openPanel(name, { instant = false, updateUrl = true } = {}) {
     if (busy || open === name || !panels[name]) return;
+    warm(name);
     if (updateUrl) history.pushState({ panel: name }, '', '#' + name);
     if (instant) show(name);
     else wipe(`[ ${name} ]`, () => show(name));
@@ -154,7 +184,9 @@
         if (animate) el.style.animationDelay = `${Math.min(i, 20) * 40}ms`;
         else el.style.animation = 'none';
         const img = document.createElement('img');
-        img.src = `${ART}thumb/${cover.src}.webp`;
+        // (until the panel is warmed, the address waits in data-src: see warm() at the top)
+        if (warmed.play) img.src = `${ART}thumb/${cover.src}.webp`;
+        else img.dataset.src = `${ART}thumb/${cover.src}.webp`;
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
@@ -264,6 +296,7 @@
   // Arrived at #who / #play (a link from another page, or a reload): show it right away
   const start = location.hash.slice(1);
   if (panels[start]) {
+    warm(start);
     history.replaceState({ panel: start }, '', '#' + start);
     if (document.readyState === 'complete') show(start);
     else window.addEventListener('load', () => show(start));
