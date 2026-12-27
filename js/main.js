@@ -279,15 +279,30 @@ var DANGLES_PARALLAX = 0.45;
 
 // Finds every image the homepage uses (<img> tags, CSS backgrounds and masks)
 // and asks the browser to fully download and decode them up front.
+// The intro only WAITS for the ones on the first screen (the hero, plus anything
+// pinned over it): those are the only pictures that move during the reveal. The
+// rest (the work cards, section 3, the who/play panels) carry on downloading and
+// decoding in the background, long before you can scroll to them. (Waiting for
+// every picture on the page held "feeding the fish..." for a minute on a slow
+// phone connection, and forever if one picture's download hung.)
 window._predecodedImages = []; // held so the browser keeps them decoded
+let pageImagesReady = null;
 function predecodePageImages() {
+  if (pageImagesReady) return pageImagesReady;   // (only ever done once)
   const urls = new Set();
   const jobs = [];
+  const vh = window.innerHeight;
+  const onFirstScreen = (el) => {
+    if (el.closest('.home-panel')) return false;   // who/play: invisible until opened
+    const r = el.getBoundingClientRect();
+    return r.top < vh && r.bottom >= 0;            // (not laid out yet = 0 = counts as on screen)
+  };
+  const add = (el, job) => { if (onFirstScreen(el)) jobs.push(job); };
   document.querySelectorAll('img').forEach((img) => {
     // (lazy images, like the play page's art, don't load until they're needed,
     // so waiting on them would hold the intro until its 15s cap)
     if (img.loading === 'lazy') return;
-    if (img.src) { urls.add(img.src); jobs.push(img.decode().catch(() => {})); }
+    if (img.src) { urls.add(img.src); add(img, img.decode().catch(() => {})); }
   });
   document.querySelectorAll('body *').forEach((el) => {
     const cs = getComputedStyle(el);
@@ -301,12 +316,13 @@ function predecodePageImages() {
         if (/mask/i.test(m[1])) img.crossOrigin = 'anonymous'; // masks load in CORS mode
         img.src = m[1];
         window._predecodedImages.push(img);
-        jobs.push(img.decode().catch(() => {}));
+        add(el, img.decode().catch(() => {}));
       }
     });
   });
   jobs.push(heroWindowReady); // the hero window picture
-  return Promise.all(jobs);
+  pageImagesReady = Promise.all(jobs);
+  return pageImagesReady;
 }
 
 let heroFishEntranceStarted = false;
@@ -370,7 +386,15 @@ function playHeroIdentityIn() {
   gsap.to(heroLines, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out", stagger: 0.12, overwrite: true });
 }
 
-window.addEventListener('load', function() {
+// Runs once the page is ready: the intro on a first visit, or the jump straight to
+// the hero / a #section. Normally that's the 'load' event, but the intro doesn't
+// wait for it (the 'load' event waits for every last file, including the ones
+// you can't see yet): it starts as soon as the first screen's pictures are in.
+// See "start the intro early" just below this function.
+let pageStartRan = false;
+function onPageStart() {
+  if (pageStartRan) return;
+  pageStartRan = true;
   if (!window.location.hash) window.scrollTo(0, 0);  // ← FIXED
   const hasHash = window.location.hash;
 
@@ -677,7 +701,23 @@ onComplete: () => {
       }
     }, 300);
   });
-});
+}
+window.addEventListener('load', onPageStart);
+
+// Start the intro early: as soon as the first screen's pictures are downloaded and
+// decoded (or after 15s on a very slow connection), instead of at 'load'. Only for
+// the intro; a return visit or a #section link still waits for 'load' as before.
+if (!skipIntro && document.querySelector('.intro-screen')) {
+  const startEarly = () => {
+    Promise.race([predecodePageImages(), new Promise((r) => setTimeout(r, 15000))]).then(() => {
+      // (normally removed 100ms after 'load': it keeps the hero hidden until then)
+      document.documentElement.classList.remove('page-loading');
+      onPageStart();
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startEarly);
+  else startEarly();
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
