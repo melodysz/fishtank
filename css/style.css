@@ -780,6 +780,26 @@ background-color: #0313E4;
   transition: opacity 0.3s ease 0.81s, transform 0.3s ease 0.81s, color 0.25s ease;
 }
 
+/* Phones: the open menu (star, name, three links) was ~480px wide and ran off a
+   390px screen. Smaller type and tighter links make it fit; the star still sits 48px
+   from the left and the last link's text still ends 48px from the right, like the
+   footer's small text. Desktop is unchanged. */
+@media (max-width: 700px) {
+  .nav-content { padding-right: 38px; }
+  .wm-melody,
+  .wm-zhang { font-size: 18px; }
+  .nav-links { gap: 4px; }
+  .nav-link-item { font-size: 16px; padding: 6px 0; min-width: 40px; }
+}
+/* very narrow phones (under ~380px, e.g. 360px Androids): one step smaller still */
+@media (max-width: 380px) {
+  .nav-content { padding-right: 38px; }
+  .wm-melody,
+  .wm-zhang { font-size: 17px; }
+  .nav-links { gap: 2px; }
+  .nav-link-item { font-size: 15px; min-width: 37px; }
+}
+
 
 
 /* --- SCROLL RIG --- */
@@ -1144,7 +1164,10 @@ background-color: #0313E4;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  overflow: visible !important;
+  /* sideways: clip; up/down: visible (as before). The circular carousel parks
+     cards past both screen edges; trimming them at the section's sides (it spans
+     the full screen) stops phones swiping the whole page sideways onto them. */
+  overflow: clip visible !important;
 /*   isolation: isolate; */
 }
 
