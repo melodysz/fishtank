@@ -3014,31 +3014,15 @@ function renderLoop() {
     card._currentLift = card._currentLift || 0;
     const diff = target - card._currentLift;
     if (Math.abs(diff) < 0.05) {
-      if (card._currentLift === target && card._shadowCleared) return;
       card._currentLift = target;
     } else {
       liftMoving = true;
       card._currentLift += diff * 0.12;
     }
 
-    // A settled hovered card still has a shadow. Stop rendering it once its
-    // lift is unchanged, rather than treating that shadow as ongoing motion.
+    // Once a card's lift stops changing, skip it until it moves again.
     if (card._renderedLift === card._currentLift) return;
     card._renderedLift = card._currentLift;
-
-    // Calculate how far the card has actually lifted (0 = resting, 1 = fully up)
-    const liftProgress = Math.max(0, -card._currentLift / 30); // 30 = max lift amount
-    const shadowBlur = liftProgress * 40;
-    const shadowY = liftProgress * 20;
-    const shadowOpacity = liftProgress * 0.6;
-
-    if (liftProgress > 0.01) {
-      card.style.filter = `drop-shadow(0px ${shadowY}px ${shadowBlur}px rgba(0,0,0,${shadowOpacity}))`;
-      card._shadowCleared = false;
-    } else if (!card._shadowCleared) {
-      card.style.filter = 'none';
-      card._shadowCleared = true;
-    }
     liftMoving = true;
   });
   if (liftMoving) layoutCards();
