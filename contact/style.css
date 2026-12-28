@@ -656,6 +656,23 @@ html, body { overflow: auto; height: auto; }
 .receipt-foot { text-align: center; font-size: 12.5px; color: var(--muted); }
 
 /* ---------- smaller screens ---------- */
+/* Phones: the open menu ran past the right edge of its bubble (and the screen).
+   Smaller type and tighter links make it fit inside. Desktop is unchanged. */
+@media (max-width: 700px) {
+  .nav-content { padding-right: 14px; }
+  .wm-melody,
+  .wm-zhang { font-size: 18px; }
+  .nav-links { gap: 4px; }
+  .nav-link-item { font-size: 16px; padding: 6px 0; min-width: 40px; }
+}
+/* very narrow phones (under ~380px, e.g. 360px Androids): one step smaller still */
+@media (max-width: 380px) {
+  .nav-content { padding-right: 6px; }
+  .wm-melody,
+  .wm-zhang { font-size: 17px; }
+  .nav-links { gap: 2px; }
+  .nav-link-item { font-size: 15px; min-width: 37px; }
+}
 @media (max-width: 900px) {
   .contact-card {
     grid-template-columns: 1fr;
